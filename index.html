@@ -39,6 +39,19 @@ ul.plain li{margin:4px 0}
 .book .id{font-size:22px;font-weight:800;color:var(--wx);margin:6px 0;user-select:all}
 .book p{margin:4px 0;font-size:15px}
 .note{font-size:13px;color:var(--sub)}
+.calbar{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
+.calbar button{border:1px solid var(--line);background:#fff;border-radius:8px;width:40px;height:34px;font-size:20px;cursor:pointer}
+.calbar button:disabled{opacity:.3;cursor:default}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+#calHead span{text-align:center;font-size:12px;color:var(--sub)}
+.d{background:#fff;border:1px solid var(--line);border-radius:8px;min-height:50px;padding:4px 2px;text-align:center;cursor:pointer;font-size:13px;line-height:1.3}
+.d small{display:block;font-weight:700;font-size:13px}
+.d.full{background:#f1f1f3;color:#aaa;cursor:not-allowed}
+.d.few small{color:#d97706}.d.ok small{color:var(--wx)}
+.d.blank{visibility:hidden;cursor:default}
+.d.past{color:#c8c8cc;background:transparent;border-color:transparent;cursor:default}
+.d.sel{outline:2px solid var(--accent);outline-offset:-2px}.d.rng{background:#fdecef}
+.calres{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px}
 footer{padding:28px 0 40px;color:var(--sub);font-size:13px;text-align:center}
 @media (max-width:560px){.grid{grid-template-columns:1fr}.book{flex-direction:column;text-align:center}.hero h1{font-size:24px}}
 </style>
@@ -99,6 +112,16 @@ footer{padding:28px 0 40px;color:var(--sub);font-size:13px;text-align:center}
   </ul>
 </section>
 
+<section id="cal" hidden>
+  <h2>空房日历</h2>
+  <p class="note" style="margin:0 0 10px">点选入住日和退房日，查看可订房间数。数字 = 当晚空房间数（共<span id="calTotal">9</span>间）。</p>
+  <div class="calbar"><button type="button" id="calPrev" aria-label="上个月">‹</button><b id="calTitle"></b><button type="button" id="calNext" aria-label="下个月">›</button></div>
+  <div class="calgrid" id="calHead"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+  <div class="calgrid" id="calDays"></div>
+  <div id="calResult" class="calres">请点选入住日期</div>
+  <p class="note" id="calUpdated"></p>
+</section>
+
 <section id="book">
   <h2>咨询与预订</h2>
   <div class="book">
@@ -117,5 +140,54 @@ footer{padding:28px 0 40px;color:var(--sub);font-size:13px;text-align:center}
   弘大9号 Hongdae9 · 首尔麻浦区 弘大入口站9号出口<br>
   Hongdae9 · Hongik Univ. Station Exit 9, Mapo-gu, Seoul
 </footer>
+<script>
+(function(){
+  var DAY=864e5, data, booked={}, total=0, view, ci=null, co=null;
+  function key(d){return d.toISOString().slice(0,10)}
+  function parse(s){var p=s.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]))}
+  function free(k){var n=total;for(var r in booked){if(booked[r][k])n--}return n}
+  function freeRooms(a,b){var c=0;for(var r in booked){var ok=true;for(var t=a.getTime();t<b.getTime();t+=DAY){if(booked[r][key(new Date(t))]){ok=false;break}}if(ok)c++}return c}
+  var $=function(id){return document.getElementById(id)};
+  function render(){
+    var y=view.getUTCFullYear(),m=view.getUTCMonth();
+    $('calTitle').textContent=y+'年'+(m+1)+'月';
+    var first=new Date(Date.UTC(y,m,1)),start=parse(data.from),last=new Date(start.getTime()+(data.days-1)*DAY);
+    $('calPrev').disabled=first<=new Date(Date.UTC(start.getUTCFullYear(),start.getUTCMonth(),1));
+    $('calNext').disabled=new Date(Date.UTC(y,m+1,1))>last;
+    var html='';for(var i=0;i<first.getUTCDay();i++)html+='<div class="d blank"></div>';
+    var dim=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+    for(var d=1;d<=dim;d++){
+      var dt=new Date(Date.UTC(y,m,d)),k=key(dt),cls='d';
+      if(dt<start||dt>last){html+='<div class="d past">'+d+'</div>';continue}
+      var n=free(k);cls+=n===0?' full':n<=2?' few':' ok';
+      if(ci&&k===key(ci)||co&&k===key(co))cls+=' sel';
+      if(ci&&co&&dt>ci&&dt<co)cls+=' rng';
+      html+='<div class="'+cls+'" data-k="'+k+'">'+d+'<small>'+(n===0?'满':n)+'</small></div>';
+    }
+    $('calDays').innerHTML=html;
+  }
+  function result(){
+    var r=$('calResult');
+    if(!ci){r.textContent='请点选入住日期';return}
+    if(!co){r.textContent='入住 '+key(ci)+'，请点选退房日期';return}
+    var n=freeRooms(ci,co),nights=Math.round((co-ci)/DAY);
+    r.innerHTML=key(ci)+' 至 '+key(co)+'（'+nights+'晚）：'+(n>0?'<b style="color:var(--wx)">可订 '+n+' 间</b>，请加微信 <b>hongdae9stay</b> 发送日期和人数。':'<b style="color:var(--accent)">已满</b>，可换个日期或微信咨询。');
+  }
+  $('calDays').addEventListener('click',function(e){
+    var el=e.target.closest('.d[data-k]');if(!el)return;var dt=parse(el.dataset.k);
+    if(!ci||co||dt<=ci){if(el.classList.contains('full')){return}ci=dt;co=null}else{co=dt}
+    render();result();
+  });
+  $('calPrev').onclick=function(){view=new Date(Date.UTC(view.getUTCFullYear(),view.getUTCMonth()-1,1));render()};
+  $('calNext').onclick=function(){view=new Date(Date.UTC(view.getUTCFullYear(),view.getUTCMonth()+1,1));render()};
+  fetch('availability.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    data=j;total=j.rooms.length;
+    j.rooms.forEach(function(id){var s={};(j.booked[id]||[]).forEach(function(k){s[k]=1});booked[id]=s});
+    var s=parse(j.from);view=new Date(Date.UTC(s.getUTCFullYear(),s.getUTCMonth(),1));
+    $('calTotal').textContent=total;$('calUpdated').textContent='更新时间：'+j.updated.slice(0,16).replace('T',' ')+'（首尔时间）';
+    $('cal').hidden=false;render();result();
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>
