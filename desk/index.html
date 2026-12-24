@@ -39,6 +39,8 @@ details{border-top:1px solid var(--ln)}summary{cursor:pointer;font-weight:700;pa
 #todo{background:var(--sf);padding:26px 0 34px;margin-top:26px}
 .bk{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:14px 16px;margin-top:12px}.bk .h{display:flex;justify-content:space-between;gap:10px;align-items:start}.bk .h button{min-height:36px;padding:0 10px;font-size:14px}
 .bk label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--ln)}.bk label:first-of-type{margin-top:10px}.bk input{width:22px;min-height:22px;height:22px;flex:none;margin:2px 0 0;accent-color:#1a1a1a}.bk span{flex:1}.bk a{font-size:14px;white-space:nowrap}.bk .late{color:var(--no);font-weight:700}.bk .done{color:#8a8780;text-decoration:line-through}
+.q{font-size:15px;line-height:1.65;margin-top:10px;background:var(--sf);border-radius:9px;padding:10px 12px}.q[hidden]{display:none}.q em{font-style:normal;font-weight:800;background:var(--y);border-radius:5px;padding:0 6px;white-space:nowrap}.q button{min-height:36px;padding:0 12px;font-size:14px;margin-top:8px}
+.calb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:14px}.calb a,.bk a.go{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:9px;background:var(--y);color:var(--ink);font-weight:700;text-decoration:none}.bk a.go{min-height:32px;padding:0 10px}.calb input{flex:1 1 220px;width:auto}
 #tk{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:9px 20px;opacity:0;transition:opacity .2s;pointer-events:none}#tk.on{opacity:1}
 </style>
 </head>
@@ -48,7 +50,7 @@ details{border-top:1px solid var(--ln)}summary{cursor:pointer;font-weight:700;pa
 <div class="l">
 <div><h2>1. 손님 메시지</h2><p>사이트에서 온 메시지도, 그냥 쓴 중국어도 돼요.</p><textarea id="msg" placeholder="여기에 붙여넣기&#10;예: 2月10号到13号 4个人 还有房吗"></textarea></div>
 <div><h2>2. 날짜와 방</h2><div class="f"><label>입실<input type="date" id="ci"></label><label>퇴실<input type="date" id="co"></label><label class="full">인원<input type="number" id="n" min="1" max="40" inputmode="numeric"></label></div><p class="st" id="av"></p><div class="rm" id="rm" style="margin-top:10px"></div></div>
-<div><h2>3. 요금</h2><p>고른 방 전체의 총 숙박비예요. 비워 두면 요금 없는 답장이 나와요.</p><div class="f"><label>총 숙박비<input id="price" inputmode="numeric" autocomplete="off" placeholder="예: 540000"></label><label>돈 단위<select id="cur"><option value="韩元">원 (韩元)</option><option value="人民币">위안 (人民币)</option></select></label><label class="full">잔금 받는 때<select id="rest"><option value="入住前一天">입실 전날까지</option><option value="入住前三天">입실 3일 전까지</option><option value="入住当天">입실 당일</option></select></label></div><p class="sum" id="sum"></p></div>
+<div><h2>3. 요금</h2><p>방과 날짜를 고르면 부킹 요금으로 자동 계산해요. 직접 고쳐도 돼요.</p><div class="f"><label>총 숙박비<input id="price" inputmode="numeric" autocomplete="off" placeholder="예: 540000"></label><label>돈 단위<select id="cur"><option value="韩元">원 (韩元)</option><option value="人民币">위안 (人民币)</option></select></label><label class="full">잔금 받는 때<select id="rest"><option value="入住前一天">입실 전날까지</option><option value="入住前三天">입실 3일 전까지</option><option value="入住当天">입실 당일</option></select></label></div><p class="sum" id="sum"></p><div class="q" id="q" hidden></div></div>
 </div>
 <div class="r"><h2>4. 보낼 답장</h2><p>노란 칸이 지금 보낼 답장이에요. 복사해서 위챗에 붙여넣으세요.</p><div id="out"></div>
 <details><summary>자주 묻는 질문 답장</summary><div id="faq"></div></details>
@@ -63,12 +65,24 @@ const RM={"01":["藏青，6人长木桌","16:00"],"02":["橡木，朝大马路",
 const SR={"serene-0f":["Serene House 0F",10],"serene-1f":["Serene House 1F",14],"serene-2f":["Serene House 2F",10]};
 const ALL=[...Object.keys(RM).map(k=>"u"+k),...Object.keys(SR)];
 const nm=id=>id[0]==="u"&&RM[id.slice(1)]?+id.slice(1)+"号房":SR[id][0],nk=id=>RM[id.slice(1)]?+id.slice(1)+"번 방":"세린 "+id.slice(-2).toUpperCase(),cap=id=>SR[id]?SR[id][1]:6;
-let AV=null,sel=new Set(),pw={},alt=null;
+let AV=null,PX=null,fresh=false,mine=false,sel=new Set(),pw={},alt=null;
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),D=s=>new Date(s+"T00:00"),add=(s,k)=>{const d=D(s);d.setDate(d.getDate()+k);return iso(d)},today=iso(new Date());
 const zd=s=>{const d=D(s);return(d.getMonth()+1)+"月"+d.getDate()+"日"},kd=s=>{const d=D(s);return(d.getMonth()+1)+"/"+d.getDate()+"("+"일월화수목금토"[d.getDay()]+")"};
 const nights=()=>$("ci").value&&$("co").value?Math.round((D($("co").value)-D($("ci").value))/864e5):0;
-const free=(id,a,b)=>{if(!AV||!AV.units[id]||(AV.unknown||[]).includes(id))return null;if(a<AV.from||b>add(AV.from,AV.days))return null;return!AV.units[id].some(r=>r[0]<b&&a<r[1])};
+const free=(id,a,b)=>{if(!AV||!AV.units[id]||(AV.unknown||[]).includes(id))return null;if(a<AV.from||b>add(AV.from,AV.days))return null;return!AV.units[id].some(r=>r[0]<b&&a<r[1])&&!shut(id,a,b)};
 const fmt=x=>Math.round(x).toLocaleString("en-US");
+/* 요금: ../prices.json (천 원 단위). 기준가 base, 부킹 실제 요금 now(0=부킹에서 닫힘) */
+const ix=k=>Math.round((Date.UTC(+k.slice(0,4),k.slice(5,7)-1,+k.slice(8))-Date.UTC(+PX.from.slice(0,4),PX.from.slice(5,7)-1,+PX.from.slice(8)))/864e5);
+const pn=(id,k)=>{const a=PX&&PX.now[id];if(!a)return null;const i=ix(k),b=PX.base[i];if(i<0||!b)return null;const v=i<a.length?a[i]:b;return v?[b,v]:null};
+function quote(ids,ci,co,n){if(!PX||!ids.length||!ci||!co||co<=ci||n>6*ids.length)return null;let b=0,v=0,k=0;for(const id of ids){k=0;for(let d=ci;d<co;d=add(d,1)){const p=pn(id,d);if(!p)return null;b+=p[0];v+=p[1];k++}}
+ const e=Math.max(0,n-PX.incl*ids.length),ex=e*PX.extra*k,cl=PX.clean*ids.length;return{b,v,k,e,ex,cl,t:v+ex+cl}}
+const zhe=q=>{const r=q.v/q.b;return r<.955?Math.ceil(r*100-1e-6)/10+"折":""},pct=q=>Math.floor((1-q.v/q.b)*100+1e-6);
+const inC=x=>$("cur").value==="韩元"?fmt(x*1000)+"韩元":fmt(x*PX.cny)+"元";
+const shut=(id,a,b)=>{const z=fresh&&PX.now[id];if(!z)return false;for(let d=a;d<b;d=add(d,1)){const i=ix(d);if(i>=0&&i<z.length&&!z[i])return true}return false}; // 부킹에서 막힌 밤(3일 안에 확인한 것)
+/* 관리자 달력: 주소는 이 기기에만 저장한다 */
+const calId=()=>{try{return localStorage.getItem("deskCal")||""}catch(e){return""}};
+const setCal=v=>{const m=/(AK[\w-]{30,})/.exec(v||"");if(!m)return false;try{localStorage.setItem("deskCal",m[1])}catch(e){}return true};
+const calUrl=(id,b)=>{const u=id[0]==="u"?"R"+id.slice(1):"S"+id.slice(-2).toUpperCase(),q=new URLSearchParams({unit:u,checkin:b.ci,checkout:b.co,status:"confirmed",memo:"답변 도우미"});if(b.n)q.set("guests",Math.ceil(b.n/b.rooms.length));if(b.pr)q.set("amount",fmt(b.pr/b.rooms.length)+(b.cur==="韩元"?"원":"위안"));if(b.nick)q.set("name",b.nick);return"https://script.google.com/macros/s/"+calId()+"/exec?"+q};
 const toast=t=>{const e=$("tk");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1500)};
 const copy=v=>{const old=()=>{const a=document.createElement("textarea");a.value=v;document.body.append(a);a.select();let k=false;try{k=document.execCommand("copy")}catch(e){}a.remove();toast(k?"복사했어요":"글을 길게 눌러 복사하세요")};navigator.clipboard?navigator.clipboard.writeText(v).then(()=>toast("복사했어요"),old):old()};
 /* 메시지 읽기: 사이트가 만든 문장(중·영·일·한) + 자유롭게 쓴 중국어 */
@@ -89,20 +103,24 @@ function data(){const ci=$("ci").value,co=$("co").value,k=nights(),n=+$("n").val
  const s=[...sel],bad=ok?s.filter(i=>free(i,ci,co)===false):[],good=s.filter(i=>!bad.includes(i)),need=Math.max(1,Math.ceil(n/6));
  const pr=+$("price").value.replace(/[^\d.]/g,"")||0,cur=$("cur").value,dep=pr*.35,rest=pr-dep;
  return{ci,co,k,n,ok,f,f9,fs,s,bad,good,need,pr,cur,dep,rest,when:$("rest").value,rk:$("rest").selectedOptions[0].textContent}}
-const line=i=>nm(i)+(RM[i.slice(1)]?"（"+RM[i.slice(1)][0]+"）":"（整层，最多"+cap(i)+"位）")+"\n"+SITE+"#room-"+i;
+const line=(i,p)=>nm(i)+(RM[i.slice(1)]?"（"+RM[i.slice(1)][0]+"）":"（整层，最多"+cap(i)+"位）")+(p||"")+"\n"+SITE+"#room-"+i;
+const lineP=d=>i=>{const m=Math.ceil((d.n||2)/6),n=Math.ceil((d.n||2)/m),q=i[0]==="u"?quote([i],d.ci,d.co,n):null;return line(i,q?`\n${q.k}晚${n}位一共${inC(q.t)}${zhe(q)?"，"+zhe(q):""}`:"")};
+const priced=d=>quote(d.good.length?d.good:d.f9.slice(0,1),d.ci,d.co,Math.min(d.n||2,6*Math.max(1,d.good.length)))?"上面的价格已经含清洁费和加人费，折扣是和当天的标准价比。":"";
 function near(d){if(!d.ok)return null;for(let k=1;k<=10;k++)for(const s of[-k,k]){const a=add(d.ci,s),b=add(d.co,s);if(a<today)continue;const f=ALL.filter(i=>i[0]==="u"&&free(i,a,b));if(f.length>=d.need)return{a,b,f}}return null}
-function build(){const d=data(),o=[],who=d.n?d.n+"位，":"",when=d.ok?`${zd(d.ci)}入住，${zd(d.co)}退房，${d.k}晚`:"";
+function autoPrice(){if(mine)return;const g=data(),q=g.ok&&g.good.length?quote(g.good,g.ci,g.co,g.n||2):null;$("price").value=q?String(Math.round($("cur").value==="韩元"?q.t*1000:q.t*PX.cny)):""}
+function build(){autoPrice();const d=data(),o=[],who=d.n?d.n+"位，":"",when=d.ok?`${zd(d.ci)}入住，${zd(d.co)}退房，${d.k}晚`:"";
  const pay=(()=>{try{return localStorage.getItem("deskPay")||""}catch(e){return""}})();
- const money=x=>fmt(x)+d.cur,R=d.good.length?d.good:d.f9.slice(0,Math.max(3,d.need)),names=d.good.map(nm).join("、");
+ const money=x=>fmt(x)+(d.cur==="韩元"?"韩元":"元人民币"),R=d.good.length?d.good:d.f9.slice(0,Math.max(3,d.need)),names=d.good.map(nm).join("、");
  const add1=(t,sub,zh,ko,need,rec)=>o.push({t,sub,zh,ko,need,rec});
  const many=d.n>6?`\n${d.n}位的话，要订${d.need}间，都在同一栋楼。`:"";
  if(!d.ok)add1("날짜·인원 물어보기","날짜가 없을 때","您好，谢谢您的咨询！可以告诉我入住和退房的日期，还有几位住吗？我看看哪几间空着，再把房费告诉您。","날짜와 인원을 물어보는 답장이에요.","",true);
- else if(d.bad.length&&!d.good.length&&d.f9.length)add1("고른 방이 찼을 때","다른 방 추천",`您好！您选的${d.bad.map(nm).join("、")}，${when}这几天已经订满了。\n同样的日期，这几间还空着：\n\n${d.f9.slice(0,4).map(line).join("\n")}\n\n每间都是3张Queen大床，最多6位。您看看喜欢哪一间？${many}`,"고른 방은 찼고, 같은 날짜에 빈 방을 링크와 함께 권해요.","",true);
+ else if(d.bad.length&&!d.good.length&&d.f9.length)add1("고른 방이 찼을 때","다른 방 추천",`您好！您选的${d.bad.map(nm).join("、")}，${when}这几天已经订满了。\n同样的日期，这几间还空着：\n\n${d.f9.slice(0,4).map(lineP(d)).join("\n")}\n\n每间都是3张Queen大床，最多6位。${priced(d)}\n您看看喜欢哪一间？${many}`,"고른 방은 찼고, 같은 날짜에 빈 방을 링크와 함께 권해요.","",true);
  else if(!d.f9.length&&!d.good.length){alt=near(d);add1("9곳 모두 찼을 때","가까운 날짜 권하기",alt?`您好！${when}这几天，9间都已经订满了。\n我看了一下前后的日期，${zd(alt.a)}到${zd(alt.b)}还有空房：${alt.f.slice(0,4).map(nm).join("、")}。\n您的日期可以调整吗？`:`您好！${when}这几天，9间都已经订满了，前后几天也没有空房。\n如果日期可以改，请告诉我大概哪几天，我再帮您看。`,alt?`가장 가까운 빈 날짜는 ${kd(alt.a)}~${kd(alt.b)}예요.`:"앞뒤 10일 안에 빈 날이 없어요.","",true);
-  if(d.fs.length)add1("세린 하우스 권하기","독채 층",`另外，同一个房东在弘大还有一栋独立的小楼，按整层出租，这几天空着：\n\n${d.fs.map(line).join("\n")}\n\n从弘大入口站7号出口走约7分钟。要不要看看？`,"세린 하우스 빈 층을 권해요.","")}
- else{const list=R.map(line).join("\n");
-  if(d.pr&&d.good.length)add1("빈방과 요금 답장","고른 방이 비어 있음",`您好！${when}，${who}${names}有空房。\n\n${list}\n\n房费一共${money(d.pr)}。\n订的话先付35%订金，${money(d.dep)}，剩下的${money(d.rest)}${d.when}付清。\n入住日30天以前取消，付过的钱全部退；30天以内取消，只能退总房费的5%。\n\n要给您留房吗？`,`총 ${money(d.pr)}, 예약금 ${money(d.dep)}, 잔금 ${money(d.rest)}(${d.rk}). 취소 규정까지 들어 있어요.`,"",true);
-  else add1("빈방 답장","요금은 나중에",`您好！${when}，${who}有空房。\n\n${list}\n\n每间都是3张Queen大床，最多6位。${many}\n您喜欢哪一间？选好了我把房费告诉您。`,d.good.length?"고른 방이 비어 있다고 알려요. 요금을 넣으면 요금 답장으로 바뀌어요.":"빈방 몇 곳을 링크와 함께 보여 줘요.","",true)}
+  if(d.fs.length)add1("세린 하우스 권하기","독채 층",`另外，同一个房东在弘大还有一栋独立的小楼，按整层出租，这几天空着：\n\n${d.fs.map(i=>line(i)).join("\n")}\n\n从弘大入口站7号出口走约7分钟。要不要看看？`,"세린 하우스 빈 층을 권해요.","")}
+ else{const list=R.map(i=>line(i)).join("\n"),qt=!mine&&d.good.length?quote(d.good,d.ci,d.co,d.n||2):null,z=qt&&zhe(qt);
+  const fee=qt?`${z?`这几天正在打折：标准价${inC(qt.b)}，现在${inC(qt.v)}，${z}。\n`:`房费${inC(qt.v)}。\n`}加上${qt.ex?`${qt.e}位的加人费${inC(qt.ex)}、`:""}清洁费${inC(qt.cl)}，一共${money(d.pr)}${d.cur==="韩元"?`（约${fmt(qt.t*PX.cny)}元人民币）`:""}。`:`房费一共${money(d.pr)}。`;
+  if(d.pr&&d.good.length)add1("빈방과 요금 답장","고른 방이 비어 있음",`您好！${when}，${who}${names}有空房。\n\n${list}\n\n${fee}\n订的话先付35%订金，${money(d.dep)}，剩下的${money(d.rest)}${d.when}付清。\n入住日30天以前取消，付过的钱全部退；30天以内取消，只能退总房费的5%。\n\n要给您留房吗？`,`총 ${money(d.pr)}, 예약금 ${money(d.dep)}, 잔금 ${money(d.rest)}(${d.rk}). ${z?`기준가보다 ${pct(qt)}% 싸다는 말과 `:""}취소 규정까지 들어 있어요.`,"",true);
+  else add1("빈방 답장","요금은 나중에",`您好！${when}，${who}有空房。\n\n${R.map(lineP(d)).join("\n")}\n\n每间都是3张Queen大床，最多6位。${priced(d)}${many}\n您喜欢哪一间？${priced(d)?"":"选好了我把房费告诉您。"}`,d.good.length?"고른 방이 비어 있다고 알려요. 요금을 넣으면 요금 답장으로 바뀌어요.":"빈방 몇 곳을 요금, 링크와 함께 보여 줘요.","",true)}
  add1("예약금 받기","손님이 예약하겠다고 하면",`好的，给您留${names||"（房间）"}，${when||"（日期）"}。\n请在24小时以内付订金${d.pr?money(d.dep):"（金额）"}，付好以后截图发给我，预订就确认了。没有付订金之前，房间不能一直留着，请谅解。\n\n付款方式：\n${pay||"（请填写付款方式）"}`,"24시간 안에 예약금을 보내고 캡처를 달라고 해요.",[d.good.length?"":"방",d.pr?"":"요금",pay?"":"입금 방법"].filter(Boolean).join(", "));
  const g=d.good[0],n1=g&&RM[g.slice(1)]?+g.slice(1):0,cis=[...new Set(d.good.map(i=>RM[i.slice(1)]?RM[i.slice(1)][1]:"16:00"))].join("或");
  const guide=d.good.filter(i=>RM[i.slice(1)]).map(i=>SITE+"guide/#"+(+i.slice(1))).join("\n")||SITE+"guide/";
@@ -113,12 +131,19 @@ function build(){const d=data(),o=[],who=d.n?d.n+"位，":"",when=d.ok?`${zd(d.c
  add1("다녀간 다음 날","인사","到家了吗？谢谢你们这几天住在弘大9号。\n如果会在小红书上写这次旅行，可以带上 #弘大9号，好的、不方便的都照实写就好，我会认真看。\n下次来首尔，提前跟我说一声。","고마움을 전하고 솔직한 글을 부탁해요. 할인이나 선물을 걸고 부탁하지는 마세요.","");
  $("out").innerHTML="";o.forEach(x=>{const e=document.createElement("div");e.className="m"+(x.rec?" rec":"")+(x.need?" off":"");const h=document.createElement("div");h.className="h";const t=document.createElement("h3");t.textContent=x.t;const s=document.createElement("small");s.textContent=x.sub;t.append(s);const b=document.createElement("button");b.textContent="복사";b.onclick=()=>copy(x.zh);h.append(t,b);const p=document.createElement("pre");p.lang="zh-Hans";p.textContent=x.zh;const k=document.createElement("p");k.className="ko";k.textContent=x.ko;e.append(h);if(x.need){const q=document.createElement("p");q.className="need";q.textContent="아직 비어 있어요: "+x.need;e.append(q)}
   if(x.t==="입실 전날"||x.t==="입실 당일"){const i=document.createElement("input"),z=x.t==="입실 전날"?"no":"pw";i.placeholder=z==="no"?"호실 번호 (저장 안 함)":"비밀번호 (저장 안 함)";i.value=pw[z]||"";i.autocomplete="off";i.style.marginBottom="8px";i.onchange=()=>{pw[z]=i.value.trim();build()};e.append(i)}
-  e.append(p,k);$("out").append(e)});
+  e.append(p,k);if(x.t==="예약 확정")e.append(calBox(d));$("out").append(e)});
  paint(d)}
-function paint(d){$("rm").innerHTML="";ALL.forEach(i=>{const f=d.ok?free(i,d.ci,d.co):null,b=document.createElement("button");b.className=f===true?"ok":f===false?"no":"";b.setAttribute("aria-pressed",sel.has(i));b.textContent=nk(i);const s=document.createElement("small");s.textContent=f===true?"비어 있음":f===false?"예약됨":d.ok?"직접 확인":"최대 "+cap(i)+"명";b.append(s);b.onclick=()=>{sel.has(i)?sel.delete(i):sel.add(i);build()};$("rm").append(b)});
+function calBox(d){const w=document.createElement("div");w.className="calb";
+ if(!calId()){const s=document.createElement("span"),i=document.createElement("input");s.textContent="관리자 달력 주소를 한 번 붙여넣으면, 여기서 바로 날짜를 막을 수 있어요.";i.placeholder="https://script.google.com/macros/s/…/exec";i.autocomplete="off";i.oninput=()=>{if(setCal(i.value)){toast("관리자 달력을 연결했어요");build();todo()}};w.append(s,i);return w}
+ if(!d.ok||!d.good.length)return w;const s=document.createElement("span");s.textContent="관리자 달력에 넣기";w.append(s);d.good.forEach(i=>{const a=document.createElement("a");a.textContent=nk(i);a.target="_blank";a.rel="noopener";a.href=calUrl(i,{ci:d.ci,co:d.co,n:d.n,pr:d.pr,cur:d.cur,rooms:d.good,nick:$("nick").value.trim()});w.append(a)});return w}
+function paintQ(d){const e=$("q"),q=d.ok&&d.good.length?quote(d.good,d.ci,d.co,d.n||2):null;e.innerHTML="";e.hidden=!d.ok||!d.good.length;if(e.hidden)return;
+ if(!q){e.textContent=PX?"이 날짜는 저장된 요금이 없어요. 부킹에서 보고 직접 넣어 주세요.":"요금 정보를 불러오지 못했어요. 직접 넣어 주세요.";return}
+ const u=new Date(PX.updated),p=document.createElement("div");p.innerHTML=(pct(q)>4?`기준가 ${fmt(q.b*1000)}원 → 부킹 현재가 ${fmt(q.v*1000)}원 <em>${pct(q)}% 할인</em>`:`부킹 현재가 ${fmt(q.v*1000)}원 (기준가와 같음)`)+`<br>${q.ex?`추가 ${q.e}명 × ${q.k}박 ${fmt(q.ex*1000)}원 + `:""}청소비 ${fmt(q.cl*1000)}원<br><b>합계 ${fmt(q.t*1000)}원</b> (약 ${fmt(q.t*PX.cny)}위안)${d.n?"":" · 인원을 넣으면 다시 계산해요"}<br><span style="color:var(--mu);font-size:14px">부킹 요금 ${u.getMonth()+1}/${u.getDate()} ${String(u.getHours()).padStart(2,"0")}:${String(u.getMinutes()).padStart(2,"0")} 확인</span>`;e.append(p);
+ if(mine){const b=document.createElement("button");b.type="button";b.textContent="자동 계산으로 되돌리기";b.onclick=()=>{mine=false;build()};e.append(b)}}
+function paint(d){paintQ(d);$("rm").innerHTML="";ALL.forEach(i=>{const f=d.ok?free(i,d.ci,d.co):null,b=document.createElement("button");b.className=f===true?"ok":f===false?"no":"";b.setAttribute("aria-pressed",sel.has(i));b.textContent=nk(i);const s=document.createElement("small");s.textContent=f===true?"비어 있음":f===false?"예약됨":d.ok?"직접 확인":"최대 "+cap(i)+"명";b.append(s);b.onclick=()=>{sel.has(i)?sel.delete(i):sel.add(i);build()};$("rm").append(b)});
  const u=AV&&AV.updated?new Date(AV.updated):null;$("av").textContent=!AV?"빈방 정보를 불러오지 못했어요. 부킹·아고다에서 직접 확인하세요.":d.ok?`${kd(d.ci)}~${kd(d.co)} ${d.k}박, 9곳 중 ${d.f9.length}곳 비어 있음${d.n>6?`. ${d.n}명이면 ${d.need}곳 필요`:""}. 빈방 기준 ${u.getMonth()+1}/${u.getDate()} ${String(u.getHours()).padStart(2,"0")}:${String(u.getMinutes()).padStart(2,"0")}, 확정 전에 한 번 더 확인하세요.`:"날짜를 넣으면 빈방이 표시돼요.";
  $("sum").innerHTML="";if(d.pr)[["예약금 35%",d.dep],["잔금",d.rest],d.k?["1박 평균",d.pr/d.k/(d.good.length||1)]:null].filter(Boolean).forEach(([a,x])=>{const s=document.createElement("span");s.textContent=a+" ";const b=document.createElement("b");b.textContent=fmt(x)+(d.cur==="韩元"?"원":"위안");s.append(b);$("sum").append(s)})}
-const FAQ=[["얼리 체크인","当天前面没有客人的话，可以提前入住，前一天晚上我才能确定。12:00以后可以先把行李放在房间门口里面。"],["레이트 체크아웃","当天后面没有客人的话，可以晚一点退房，前一天问我就好。没有提前说就超时，每20分钟要收50,000韩元。"],["주차","大楼里有停车场，收费。24小时券30,000韩元，临时停每15分钟1,000韩元。"],["짐 보관","12:00以后可以先放进房间门口。12:00以前和退房以后，大楼地下2层有24小时寄存柜，收费的。"],["공항에서 오는 법","在仁川机场坐机场铁路的普通列车（All Stop），到弘大入口站下车，约50分钟，不用换乘。直达列车不停弘大，别坐错。\n路线照片："+SITE+"guide/#way"],["비자·입국카드 주소","预订确认以后，签证、入境卡和K-ETA要填的住址和电话，我都发给您。"],["취소와 환불","付35%订金以后，预订就确认了。入住日30天以前取消，付过的钱全部退。30天以内取消，只退总房费的5%，订金里其余的30%不退。"],["준비된 물건","有洗发水、护发素、沐浴露、毛巾（每人1条浴巾、2条小毛巾）、吹风机、餐具和锅、洗衣机带烘干。牙刷、牙膏和饮用水请自己带，1楼有便利店。"],["사람이 더 올 때","请先告诉我一共几位。每间最多6位，来坐一会儿的朋友也算人数。人多的话可以在同一栋楼多订一间。"]];
+const FAQ=[["요금 계산","房价含2位。第3位起，每人每晚加20,000韩元。清洁费每次30,000韩元。价格和Booking.com上一样。"],["얼리 체크인","当天前面没有客人的话，可以提前入住，前一天晚上我才能确定。12:00以后可以先把行李放在房间门口里面。"],["레이트 체크아웃","当天后面没有客人的话，可以晚一点退房，前一天问我就好。没有提前说就超时，每20分钟要收50,000韩元。"],["주차","大楼里有停车场，收费。24小时券30,000韩元，临时停每15分钟1,000韩元。"],["짐 보관","12:00以后可以先放进房间门口。12:00以前和退房以后，大楼地下2层有24小时寄存柜，收费的。"],["공항에서 오는 법","在仁川机场坐机场铁路的普通列车（All Stop），到弘大入口站下车，约50分钟，不用换乘。直达列车不停弘大，别坐错。\n路线照片："+SITE+"guide/#way"],["비자·입국카드 주소","预订确认以后，签证、入境卡和K-ETA要填的住址和电话，我都发给您。"],["취소와 환불","付35%订金以后，预订就确认了。入住日30天以前取消，付过的钱全部退。30天以内取消，只退总房费的5%，订金里其余的30%不退。"],["준비된 물건","有洗发水、护发素、沐浴露、毛巾（每人1条浴巾、2条小毛巾）、吹风机、餐具和锅、洗衣机带烘干。牙刷、牙膏和饮用水请自己带，1楼有便利店。"],["사람이 더 올 때","请先告诉我一共几位。每间最多6位，来坐一会儿的朋友也算人数。人多的话可以在同一栋楼多订一间。"]];
 FAQ.forEach(([t,z])=>{const e=document.createElement("div");e.className="m";e.innerHTML='<div class="h"><h3></h3><button>복사</button></div><pre lang="zh-Hans"></pre>';e.querySelector("h3").textContent=t;e.querySelector("pre").textContent=z;e.querySelector("button").onclick=()=>copy(z);$("faq").append(e)});
 /* 할 일 */
 const get=()=>{try{return JSON.parse(localStorage.getItem("deskBk"))||[]}catch(e){return[]}},put=a=>{try{localStorage.setItem("deskBk",JSON.stringify(a))}catch(e){toast("이 기기에 저장할 수 없어요")}};
@@ -126,15 +151,19 @@ const gc=(t,day,h)=>{const z=x=>String(x).padStart(2,"0"),d=new Date(day+"T"+z(h
 function todo(){const a=get().sort((x,y)=>x.ci.localeCompare(y.ci));$("bks").innerHTML="";if(!a.length){const p=document.createElement("p");p.style.cssText="margin-top:14px;font-size:15px";p.textContent="저장한 예약이 없어요. 위에서 날짜와 방을 고른 뒤 저장하면, 호실 번호와 비밀번호를 보낼 날이 여기에 나와요.";$("bks").append(p)}
  a.forEach(b=>{const e=document.createElement("div");e.className="bk";const h=document.createElement("div");h.className="h";const t=document.createElement("div");const s=document.createElement("b");s.textContent=`${b.rooms.map(nk).join(", ")}  ${kd(b.ci)}~${kd(b.co)}`;const q=document.createElement("div");q.style.cssText="font-size:14px;color:var(--mu)";q.textContent=[b.nick,b.n?b.n+"명":"",b.pr?`총 ${fmt(b.pr)}${b.cur==="韩元"?"원":"위안"}, 잔금 ${fmt(b.pr*.65)}`:""].filter(Boolean).join(" · ");t.append(s,q);const x=document.createElement("button");x.textContent="지우기";x.onclick=()=>{if(x.dataset.y){put(get().filter(z=>z.id!==b.id));todo()}else{x.dataset.y=1;x.textContent="정말 지우기"}};h.append(t,x);e.append(h);
   const T=[["dep",b.at,"예약금 35% 들어왔는지 확인"],["cal",b.at,"관리자 달력에 '확정'으로 넣기 (안 넣으면 부킹·아고다에 계속 열려 있어요)"],["rest",add(b.ci,b.when==="入住前三天"?-3:b.when==="入住当天"?0:-1),"잔금 확인"],["no",add(b.ci,-1),"호실 번호와 길 안내 보내기",10],["pw",b.ci,"12시까지 비밀번호 보내기",11],["out",b.co,"11시 퇴실 확인",10],["thx",add(b.co,1),"고마움 인사 보내기",11]];
-  T.forEach(([k,day,txt,hr])=>{const l=document.createElement("label"),i=document.createElement("input"),z=document.createElement("span");i.type="checkbox";i.checked=!!b.done[k];i.onchange=()=>{const a=get(),r=a.find(z=>z.id===b.id);r.done[k]=i.checked;put(a);todo()};z.textContent=`${kd(day)}  ${txt}`;if(b.done[k])z.className="done";else if(day<=today&&k!=="out"||day<today)z.className="late";l.append(i,z);if(hr&&!b.done[k]&&day>=today){const c=document.createElement("a");c.href=gc(`[직판] ${b.rooms.map(nk).join(", ")} ${txt}`,day,hr);c.target="_blank";c.rel="noopener";c.textContent="캘린더에 추가";l.append(c)}e.append(l)});$("bks").append(e)})}
+  T.forEach(([k,day,txt,hr])=>{const l=document.createElement("label"),i=document.createElement("input"),z=document.createElement("span");i.type="checkbox";i.checked=!!b.done[k];i.onchange=()=>{const a=get(),r=a.find(z=>z.id===b.id);r.done[k]=i.checked;put(a);todo()};z.textContent=`${kd(day)}  ${txt}`;if(b.done[k])z.className="done";else if(day<=today&&k!=="out"||day<today)z.className="late";l.append(i,z);if(k==="cal"&&!b.done[k]&&calId())b.rooms.forEach(i=>{const c=document.createElement("a");c.className="go";c.href=calUrl(i,b);c.target="_blank";c.rel="noopener";c.textContent=nk(i)+" 넣기";l.append(c)});if(hr&&!b.done[k]&&day>=today){const c=document.createElement("a");c.href=gc(`[직판] ${b.rooms.map(nk).join(", ")} ${txt}`,day,hr);c.target="_blank";c.rel="noopener";c.textContent="캘린더에 추가";l.append(c)}e.append(l)});$("bks").append(e)})}
 $("save").onclick=()=>{const d=data();if(!d.ok||!d.good.length){toast("날짜와 방을 먼저 골라 주세요");return}const a=get();a.push({id:Date.now(),at:today,rooms:d.good,ci:d.ci,co:d.co,n:d.n,pr:d.pr,cur:d.cur,when:d.when,nick:$("nick").value.trim(),done:{}});put(a);$("nick").value="";todo();toast("저장했어요")};
-$("msg").oninput=()=>{const o=parse($("msg").value);if(o.ci)$("ci").value=o.ci;if(o.co)$("co").value=o.co;if(o.n)$("n").value=o.n;if(o.rooms.length)sel=new Set(o.rooms);build()};
+$("msg").oninput=()=>{const o=parse($("msg").value);if(o.ci)$("ci").value=o.ci;if(o.co)$("co").value=o.co;if(o.n)$("n").value=o.n;if(o.rooms.length||o.ci)sel=new Set(o.rooms);mine=false;build()};
+$("price").addEventListener("input",()=>{mine=!!$("price").value.trim()});
 ["ci","co","n","price","cur","rest"].forEach(i=>$(i).addEventListener("input",()=>{if(i==="ci"&&$("ci").value&&(!$("co").value||$("co").value<=$("ci").value))$("co").value=add($("ci").value,1);build()}));
 try{$("pay").value=localStorage.getItem("deskPay")||""}catch(e){}
 if(!$("pay").value)$("payd").open=true;
 [["위챗 송금","在这个聊天里点“+”，选“转账”，直接转给我就可以。"],["알리페이","用支付宝转账，收款码我马上发给您。"],["부킹에서 결제","也可以在Booking.com上预订付款，我把这间房的链接发给您。"]].forEach(([k,z])=>{const b=document.createElement("button");b.type="button";b.textContent=k;b.onclick=()=>{$("pay").value=z;$("pay").oninput()};$("pq").append(b)});
+$("nick").addEventListener("input",()=>build());
 $("pay").oninput=()=>{try{localStorage.setItem("deskPay",$("pay").value)}catch(e){}build()};
-window.__desk={parse,free,data};build();todo();
+{const m=/^#cal=(.+)$/.exec(location.hash);if(m){const k=setCal(decodeURIComponent(m[1]));history.replaceState(null,"",location.pathname);setTimeout(()=>toast(k?"관리자 달력을 연결했어요":"관리자 달력 주소가 맞지 않아요"),300)}}
+window.__desk={parse,free,data,quote};build();todo();
+fetch("../prices.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{const g=j&&(Date.now()-new Date(j.updated))/864e5;if(j&&j.now&&g<14){PX=j;fresh=g<3;build()}}).catch(()=>{});
 fetch("../availability.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{AV=j;build()}).catch(()=>build());
 }
 </script>
