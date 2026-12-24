@@ -59,7 +59,7 @@ details{border-top:1px solid var(--ln)}summary{cursor:pointer;font-weight:700;pa
 <script>
 {
 const $=i=>document.getElementById(i),SITE="https://hongdae9stay.com/";
-const RM={"01":["蓝色系，长木桌","16:00"],"02":["原木风，朝大马路","16:00"],"03":["白色系，朝弘大方向","15:00"],"04":["红色吊椅，原木长桌","16:00"],"05":["吧台厨房，奶油粉","16:00"],"06":["墨绿色的墙","15:00"],"07":["粉色系，摇椅","15:00"],"08":["复古颜色，朝大马路","16:00"],"09":["水晶灯，木餐桌","15:00"]};
+const RM={"01":["藏青，6人长木桌","16:00"],"02":["橡木，朝大马路","16:00"],"03":["云白，朝弘大方向","15:00"],"04":["柿子红，吊椅和原木长桌","16:00"],"05":["藕粉，长吧台","16:00"],"06":["墨绿的墙","15:00"],"07":["桃粉，摇椅","15:00"],"08":["孔雀绿，橘色吊灯","16:00"],"09":["姜黄，水晶灯和木餐桌","15:00"]};
 const SR={"serene-0f":["Serene House 0F",10],"serene-1f":["Serene House 1F",14],"serene-2f":["Serene House 2F",10]};
 const ALL=[...Object.keys(RM).map(k=>"u"+k),...Object.keys(SR)];
 const nm=id=>id[0]==="u"&&RM[id.slice(1)]?+id.slice(1)+"号房":SR[id][0],nk=id=>RM[id.slice(1)]?+id.slice(1)+"번 방":"세린 "+id.slice(-2).toUpperCase(),cap=id=>SR[id]?SR[id][1]:6;
