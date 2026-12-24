@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>문의 답변 도우미 · 弘大9号</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--sf:#f6f5f2;--ln:#deddd8;--ink:#1a1a1a;--mu:#66645f;--y:#ffce00;--ok:#0a7a3d;--no:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;word-break:keep-all;overflow-x:clip}
+h1,h2,h3,p{margin:0}.w{max-width:1120px;margin:0 auto;padding:0 18px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--ln);background:#fff;border-radius:9px;padding:0 16px;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+input,select,textarea{color:var(--ink);font-weight:400;border:1px solid #c9c7c0;border-radius:9px;background:#fff;padding:9px 11px;font-size:16px;width:100%;min-height:46px}
+header{background:var(--y);padding:18px 0}header .w{display:flex;gap:16px;align-items:center}
+.n9{flex:0 0 54px;height:54px;border:5px solid var(--ink);border-radius:11px;font:900 40px/44px Arial,sans-serif;text-align:center}
+h1{font-size:26px;line-height:1.2;font-weight:800}header p{font-size:15px;line-height:1.45}
+.two{display:grid;gap:30px;padding-block:24px 10px}@media(min-width:900px){.two{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px}.l{position:sticky;top:18px;align-self:start}}
+h2{font-size:20px;line-height:1.35;font-weight:800;margin:0 0 8px}h2+p{color:var(--mu);font-size:15px;margin-bottom:10px}
+.l>div{margin-bottom:26px}
+textarea{min-height:118px;line-height:1.55}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px}.f label,.o label{display:block;font-size:14px;color:var(--mu);font-weight:600}.f .full{grid-column:1/-1}
+.rm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rm button{padding:8px 6px;line-height:1.3;min-height:58px;font-size:16px}.rm small{display:block;font-weight:600;font-size:13px}
+.rm .ok small{color:var(--ok)}.rm .no{background:var(--sf);color:#8a8780}.rm .no small{color:var(--no)}
+.rm button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.rm button[aria-pressed=true] small{color:var(--y)}
+.st{font-size:15px;margin-top:10px}.st b{font-weight:700}
+.sum{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:15px}.sum b{font-size:18px}
+.m{border-top:2px solid var(--ink);padding:14px 0 18px}.m.rec{background:#fff7d1;border-top-color:var(--y);margin:0 -14px;padding-inline:14px}
+.m .h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}.m h3{font-size:17px;line-height:1.4}.m h3 small{display:block;font-weight:500;font-size:14px;color:var(--mu)}
+.m .h button{flex:none;background:var(--ink);border-color:var(--ink);color:#fff}
+.m pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font:16px/1.7 "PingFang SC","Microsoft YaHei","Noto Sans SC","Apple SD Gothic Neo",sans-serif}
+.m .ko{font-size:14px;color:var(--mu);margin-top:8px;line-height:1.55}
+.m.off pre{color:#8a8780}.need{color:var(--no);font-size:14px;font-weight:600;margin-bottom:6px}
+details{border-top:1px solid var(--ln)}summary{cursor:pointer;font-weight:700;padding:13px 0;min-height:44px}
+.o{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:12px}
+#todo{background:var(--sf);padding:26px 0 34px;margin-top:26px}
+.bk{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:14px 16px;margin-top:12px}.bk .h{display:flex;justify-content:space-between;gap:10px;align-items:start}.bk .h button{min-height:36px;padding:0 10px;font-size:14px}
+.bk label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--ln)}.bk label:first-of-type{margin-top:10px}.bk input{width:22px;min-height:22px;height:22px;flex:none;margin:2px 0 0;accent-color:#1a1a1a}.bk span{flex:1}.bk a{font-size:14px;white-space:nowrap}.bk .late{color:var(--no);font-weight:700}.bk .done{color:#8a8780;text-decoration:line-through}
+#tk{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:9px 20px;opacity:0;transition:opacity .2s;pointer-events:none}#tk.on{opacity:1}
+</style>
+</head>
+<body>
+<header><div class="w"><div class="n9" aria-hidden="true">9</div><div><h1>문의 답변 도우미</h1><p>손님 메시지를 붙여넣으면 빈방을 확인하고 중국어 답장을 만들어요.</p></div></div></header>
+<main class="w two">
+<div class="l">
+<div><h2>1. 손님 메시지</h2><p>사이트에서 온 메시지도, 그냥 쓴 중국어도 돼요.</p><textarea id="msg" placeholder="여기에 붙여넣기&#10;예: 2月10号到13号 4个人 还有房吗"></textarea></div>
+<div><h2>2. 날짜와 방</h2><div class="f"><label>입실<input type="date" id="ci"></label><label>퇴실<input type="date" id="co"></label><label class="full">인원<input type="number" id="n" min="1" max="40" inputmode="numeric"></label></div><p class="st" id="av"></p><div class="rm" id="rm" style="margin-top:10px"></div></div>
+<div><h2>3. 요금</h2><p>고른 방 전체의 총 숙박비예요. 비워 두면 요금 없는 답장이 나와요.</p><div class="f"><label>총 숙박비<input id="price" inputmode="numeric" autocomplete="off" placeholder="예: 540000"></label><label>돈 단위<select id="cur"><option value="韩元">원 (韩元)</option><option value="人民币">위안 (人民币)</option></select></label><label class="full">잔금 받는 때<select id="rest"><option value="入住前一天">입실 전날까지</option><option value="入住前三天">입실 3일 전까지</option><option value="入住当天">입실 당일</option></select></label></div><p class="sum" id="sum"></p></div>
+</div>
+<div class="r"><h2>4. 보낼 답장</h2><p>노란 칸이 지금 보낼 답장이에요. 복사해서 위챗에 붙여넣으세요.</p><div id="out"></div>
+<details><summary>자주 묻는 질문 답장</summary><div id="faq"></div></details>
+<details><summary>입금 방법 적어 두기</summary><p style="color:var(--mu);font-size:15px;margin-bottom:8px">예약금 답장에 들어가요. 이 기기에만 저장되고 사이트에는 올라가지 않아요.</p><textarea id="pay" placeholder="예: 支付宝: ○○○"></textarea><div style="height:14px"></div></details></div>
+</main>
+<section id="todo"><div class="w"><h2>5. 직접 예약 할 일</h2><p style="color:var(--mu);font-size:15px">예약금을 받으면 저장하세요. 이 기기에만 저장돼요.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:end"><label style="flex:1 1 220px;font-size:14px;color:var(--mu);font-weight:600">손님을 알아볼 별명<input id="nick" autocomplete="off" placeholder="예: 상하이 4명"></label><button id="save" style="background:var(--y);border-color:var(--y)">이 예약을 할 일에 저장</button></div><div id="bks"></div></div></section>
+<div id="tk" role="status"></div>
+<script>
+{
+const $=i=>document.getElementById(i),SITE="https://hongdae9stay.com/";
+const RM={"01":["蓝色系，长木桌","16:00"],"02":["原木风，朝大马路","16:00"],"03":["白色系，朝弘大方向","15:00"],"04":["红色吊椅，原木长桌","16:00"],"05":["吧台厨房，奶油粉","16:00"],"06":["墨绿色的墙","15:00"],"07":["粉色系，摇椅","15:00"],"08":["复古颜色，朝大马路","16:00"],"09":["水晶灯，木餐桌","15:00"]};
+const SR={"serene-0f":["Serene House 0F",10],"serene-1f":["Serene House 1F",14],"serene-2f":["Serene House 2F",10]};
+const ALL=[...Object.keys(RM).map(k=>"u"+k),...Object.keys(SR)];
+const nm=id=>id[0]==="u"&&RM[id.slice(1)]?+id.slice(1)+"号房":SR[id][0],nk=id=>RM[id.slice(1)]?+id.slice(1)+"번 방":"세린 "+id.slice(-2).toUpperCase(),cap=id=>SR[id]?SR[id][1]:6;
+let AV=null,sel=new Set(),pw={},alt=null;
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),D=s=>new Date(s+"T00:00"),add=(s,k)=>{const d=D(s);d.setDate(d.getDate()+k);return iso(d)},today=iso(new Date());
+const zd=s=>{const d=D(s);return(d.getMonth()+1)+"月"+d.getDate()+"日"},kd=s=>{const d=D(s);return(d.getMonth()+1)+"/"+d.getDate()+"("+"일월화수목금토"[d.getDay()]+")"};
+const nights=()=>$("ci").value&&$("co").value?Math.round((D($("co").value)-D($("ci").value))/864e5):0;
+const free=(id,a,b)=>{if(!AV||!AV.units[id]||(AV.unknown||[]).includes(id))return null;if(a<AV.from||b>add(AV.from,AV.days))return null;return!AV.units[id].some(r=>r[0]<b&&a<r[1])};
+const fmt=x=>Math.round(x).toLocaleString("en-US");
+const toast=t=>{const e=$("tk");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1500)};
+const copy=v=>{const old=()=>{const a=document.createElement("textarea");a.value=v;document.body.append(a);a.select();let k=false;try{k=document.execCommand("copy")}catch(e){}a.remove();toast(k?"복사했어요":"글을 길게 눌러 복사하세요")};navigator.clipboard?navigator.clipboard.writeText(v).then(()=>toast("복사했어요"),old):old()};
+/* 메시지 읽기: 사이트가 만든 문장(중·영·일·한) + 자유롭게 쓴 중국어 */
+function year(m,d){const t=D(today);let y=t.getFullYear();if(new Date(y,m-1,d)<t)y++;return iso(new Date(y,m-1,d))}
+function parse(s){const o={rooms:[]};const h=s.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));
+ let m=[...h.matchAll(/(20\d\d)[-./年](\d{1,2})[-./月](\d{1,2})/g)].map(x=>x[1]+"-"+x[2].padStart(2,"0")+"-"+x[3].padStart(2,"0"));
+ if(m.length>1){o.ci=m[0];o.co=m[1]}else{
+  const r=/(\d{1,2})\s*(?:月|[./])\s*(\d{1,2})\s*[号日]?\s*(?:入住)?\s*(?:到|至|[-~～—–]|，|,|\s)+\s*(?:(\d{1,2})\s*(?:月|[./])\s*)?(\d{1,2})\s*(?:[号日]|退|$|\s)/.exec(h);
+  if(r){o.ci=year(+r[1],+r[2]);const mo=r[3]?+r[3]:+r[1];let c=new Date(D(o.ci).getFullYear(),mo-1,+r[4]);if(iso(c)<=o.ci)c=r[3]?new Date(c.getFullYear()+1,mo-1,+r[4]):new Date(c.getFullYear(),mo,+r[4]);o.co=iso(c)}
+  else{const a=/(\d{1,2})\s*(?:月|[./])\s*(\d{1,2})/.exec(h),k=/(?:住|共)?\s*([1-9一二两三四五六七八九])\s*(?:晚|泊|夜)/.exec(h);if(a){o.ci=year(+a[1],+a[2]);if(k)o.co=add(o.ci,+k[1]||({一:1,二:2,两:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9})[k[1]])}}}
+ const big=/(\d{1,2})\s*大\s*(\d{1,2})?\s*小?/.exec(h),p=/(?:人数|人員|Guests|인원)\s*[:：]\s*(\d{1,2})/i.exec(h)||/(\d{1,2})\s*(?:个人|个大人|位|人|명|名|guests?|people)/i.exec(h),cn=/([两二三四五六七八九十])\s*(?:个人|个|位|人)/.exec(h);
+ if(big)o.n=+big[1]+(+big[2]||0);else if(p)o.n=+p[1];else if(cn)o.n=({两:2,二:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9,十:10})[cn[1]];
+ for(const x of h.matchAll(/(?:^|[^\d])0?([1-9])\s*(?:号房|号室|號房|号間|호)/g))o.rooms.push("u0"+x[1]);for(const x of h.matchAll(/No\.\s*0?([1-9])/g))o.rooms.push("u0"+x[1]);
+ for(const x of h.matchAll(/Serene House[^\d]*([012])F/gi))o.rooms.push("serene-"+x[1]+"f");
+ o.rooms=[...new Set(o.rooms)];return o}
+/* 답장 */
+function data(){const ci=$("ci").value,co=$("co").value,k=nights(),n=+$("n").value||0,ok=k>0;const f=ok?ALL.filter(i=>free(i,ci,co)):[],f9=f.filter(i=>i[0]==="u"),fs=f.filter(i=>SR[i]&&(!n||n<=cap(i)));
+ const s=[...sel],bad=ok?s.filter(i=>free(i,ci,co)===false):[],good=s.filter(i=>!bad.includes(i)),need=Math.max(1,Math.ceil(n/6));
+ const pr=+$("price").value.replace(/[^\d.]/g,"")||0,cur=$("cur").value,dep=pr*.35,rest=pr-dep;
+ return{ci,co,k,n,ok,f,f9,fs,s,bad,good,need,pr,cur,dep,rest,when:$("rest").value,rk:$("rest").selectedOptions[0].textContent}}
+const line=i=>nm(i)+(RM[i.slice(1)]?"（"+RM[i.slice(1)][0]+"）":"（整层，最多"+cap(i)+"位）")+"\n"+SITE+"#room-"+i;
+function near(d){if(!d.ok)return null;for(let k=1;k<=10;k++)for(const s of[-k,k]){const a=add(d.ci,s),b=add(d.co,s);if(a<today)continue;const f=ALL.filter(i=>i[0]==="u"&&free(i,a,b));if(f.length>=d.need)return{a,b,f}}return null}
+function build(){const d=data(),o=[],who=d.n?d.n+"位，":"",when=d.ok?`${zd(d.ci)}入住，${zd(d.co)}退房，${d.k}晚`:"";
+ const pay=(()=>{try{return localStorage.getItem("deskPay")||""}catch(e){return""}})();
+ const money=x=>fmt(x)+d.cur,R=d.good.length?d.good:d.f9.slice(0,Math.max(3,d.need)),names=d.good.map(nm).join("、");
+ const add1=(t,sub,zh,ko,need,rec)=>o.push({t,sub,zh,ko,need,rec});
+ const many=d.n>6?`\n${d.n}位的话，要订${d.need}间，都在同一栋楼。`:"";
+ if(!d.ok)add1("날짜·인원 물어보기","날짜가 없을 때","您好，谢谢您的咨询！可以告诉我入住和退房的日期，还有几位住吗？我看看哪几间空着，再把房费告诉您。","날짜와 인원을 물어보는 답장이에요.","",true);
+ else if(d.bad.length&&!d.good.length&&d.f9.length)add1("고른 방이 찼을 때","다른 방 추천",`您好！您选的${d.bad.map(nm).join("、")}，${when}这几天已经订满了。\n同样的日期，这几间还空着：\n\n${d.f9.slice(0,4).map(line).join("\n")}\n\n每间都是3张Queen大床，最多6位。您看看喜欢哪一间？${many}`,"고른 방은 찼고, 같은 날짜에 빈 방을 링크와 함께 권해요.","",true);
+ else if(!d.f9.length&&!d.good.length){alt=near(d);add1("9곳 모두 찼을 때","가까운 날짜 권하기",alt?`您好！${when}这几天，9间都已经订满了。\n我看了一下前后的日期，${zd(alt.a)}到${zd(alt.b)}还有空房：${alt.f.slice(0,4).map(nm).join("、")}。\n您的日期可以调整吗？`:`您好！${when}这几天，9间都已经订满了，前后几天也没有空房。\n如果日期可以改，请告诉我大概哪几天，我再帮您看。`,alt?`가장 가까운 빈 날짜는 ${kd(alt.a)}~${kd(alt.b)}예요.`:"앞뒤 10일 안에 빈 날이 없어요.","",true);
+  if(d.fs.length)add1("세린 하우스 권하기","독채 층",`另外，同一个房东在弘大还有一栋独立的小楼，按整层出租，这几天空着：\n\n${d.fs.map(line).join("\n")}\n\n从弘大入口站7号出口走约7分钟。要不要看看？`,"세린 하우스 빈 층을 권해요.","")}
+ else{const list=R.map(line).join("\n");
+  if(d.pr&&d.good.length)add1("빈방과 요금 답장","고른 방이 비어 있음",`您好！${when}，${who}${names}有空房。\n\n${list}\n\n房费一共${money(d.pr)}。\n订的话先付35%订金，${money(d.dep)}，剩下的${money(d.rest)}${d.when}付清。\n入住日30天以前取消，付过的钱全部退；30天以内取消，只能退总房费的5%。\n\n要给您留房吗？`,`총 ${money(d.pr)}, 예약금 ${money(d.dep)}, 잔금 ${money(d.rest)}(${d.rk}). 취소 규정까지 들어 있어요.`,"",true);
+  else add1("빈방 답장","요금은 나중에",`您好！${when}，${who}有空房。\n\n${list}\n\n每间都是3张Queen大床，最多6位。${many}\n您喜欢哪一间？选好了我把房费告诉您。`,d.good.length?"고른 방이 비어 있다고 알려요. 요금을 넣으면 요금 답장으로 바뀌어요.":"빈방 몇 곳을 링크와 함께 보여 줘요.","",true)}
+ add1("예약금 받기","손님이 예약하겠다고 하면",`好的，给您留${names||"（房间）"}，${when||"（日期）"}。\n请在24小时以内付订金${d.pr?money(d.dep):"（金额）"}，付好以后截图发给我，预订就确认了。没有付订金之前，房间不能一直留着，请谅解。\n\n付款方式：\n${pay||"（请填写付款方式）"}`,"24시간 안에 예약금을 보내고 캡처를 달라고 해요.",[d.good.length?"":"방",d.pr?"":"요금",pay?"":"입금 방법"].filter(Boolean).join(", "));
+ const g=d.good[0],n1=g&&RM[g.slice(1)]?+g.slice(1):0,cis=[...new Set(d.good.map(i=>RM[i.slice(1)]?RM[i.slice(1)][1]:"16:00"))].join("或");
+ const guide=d.good.filter(i=>RM[i.slice(1)]).map(i=>SITE+"guide/#"+(+i.slice(1))).join("\n")||SITE+"guide/";
+ add1("예약 확정","예약금이 들어오면",`订金收到了，预订已经确认。\n\n房间：${names||"（房间）"}\n入住：${d.ok?d.ci:"（日期）"}，${cis||"15:00或16:00"}以后\n退房：${d.ok?d.co:"（日期）"}，11:00以前\n人数：${d.n||"（人数）"}位${d.pr?`\n剩余房费：${money(d.rest)}，${d.when}付清`:""}\n\n入住前一天我发您房间号，入住当天中午发门锁密码。\n怎么来、行李放哪里，都写在这里：\n${guide}`,"예약 내용을 정리하고 입실 안내 링크를 보내요. 보낸 뒤 관리자 달력에서 '확정'으로 날짜를 막으세요.",[d.good.length?"":"방"].filter(Boolean).join(", "));
+ add1("입실 전날","호실 번호 보내기",`明天见！您的房间号是：${pw.no||"（房间号）"}\n\n从机场坐机场铁路的普通列车到弘大入口站，跟着9号出口走，地下直接进大楼，坐侧面的电梯上楼。\n路线照片：\n${guide}\n\n23:00以后到的话，正门关着，要走后门，地图也在里面。\n大概几点到，可以告诉我一声。`,"호실 번호와 길 안내예요. 잔금을 받은 뒤 보내세요.",pw.no?"":"호실 번호");
+ add1("입실 당일","12시까지 비밀번호 보내기",`今天可以入住了。\n门锁密码：${pw.pw||"（密码）"}\n最后的*也要按。\n\n12:00以后可以先把行李放在房间门口里面，${cis||"15:00或16:00"}以后可以住进去。\n进门有问题，直接在这里叫我。`,"비밀번호와 짐 보관, 입실 시간을 알려요.",pw.pw?"":"비밀번호");
+ add1("퇴실 당일","아침에","早上好！今天11:00以前退房。\n垃圾分一下类，关掉空调、取暖器和电热毯，出门扫一下门前的退房二维码就可以。\n谢谢您来住，一路平安！","퇴실 시간과 할 일을 알려요.","");
+ $("out").innerHTML="";o.forEach(x=>{const e=document.createElement("div");e.className="m"+(x.rec?" rec":"")+(x.need?" off":"");const h=document.createElement("div");h.className="h";const t=document.createElement("h3");t.textContent=x.t;const s=document.createElement("small");s.textContent=x.sub;t.append(s);const b=document.createElement("button");b.textContent="복사";b.onclick=()=>copy(x.zh);h.append(t,b);const p=document.createElement("pre");p.lang="zh-Hans";p.textContent=x.zh;const k=document.createElement("p");k.className="ko";k.textContent=x.ko;e.append(h);if(x.need){const q=document.createElement("p");q.className="need";q.textContent="아직 비어 있어요: "+x.need;e.append(q)}
+  if(x.t==="입실 전날"||x.t==="입실 당일"){const i=document.createElement("input"),z=x.t==="입실 전날"?"no":"pw";i.placeholder=z==="no"?"호실 번호 (저장 안 함)":"비밀번호 (저장 안 함)";i.value=pw[z]||"";i.autocomplete="off";i.style.marginBottom="8px";i.onchange=()=>{pw[z]=i.value.trim();build()};e.append(i)}
+  e.append(p,k);$("out").append(e)});
+ paint(d)}
+function paint(d){$("rm").innerHTML="";ALL.forEach(i=>{const f=d.ok?free(i,d.ci,d.co):null,b=document.createElement("button");b.className=f===true?"ok":f===false?"no":"";b.setAttribute("aria-pressed",sel.has(i));b.textContent=nk(i);const s=document.createElement("small");s.textContent=f===true?"비어 있음":f===false?"예약됨":d.ok?"직접 확인":"최대 "+cap(i)+"명";b.append(s);b.onclick=()=>{sel.has(i)?sel.delete(i):sel.add(i);build()};$("rm").append(b)});
+ const u=AV&&AV.updated?new Date(AV.updated):null;$("av").textContent=!AV?"빈방 정보를 불러오지 못했어요. 부킹·아고다에서 직접 확인하세요.":d.ok?`${kd(d.ci)}~${kd(d.co)} ${d.k}박, 9곳 중 ${d.f9.length}곳 비어 있음${d.n>6?`. ${d.n}명이면 ${d.need}곳 필요`:""}. 빈방 기준 ${u.getMonth()+1}/${u.getDate()} ${String(u.getHours()).padStart(2,"0")}:${String(u.getMinutes()).padStart(2,"0")}, 확정 전에 한 번 더 확인하세요.`:"날짜를 넣으면 빈방이 표시돼요.";
+ $("sum").innerHTML="";if(d.pr)[["예약금 35%",d.dep],["잔금",d.rest],d.k?["1박 평균",d.pr/d.k/(d.good.length||1)]:null].filter(Boolean).forEach(([a,x])=>{const s=document.createElement("span");s.textContent=a+" ";const b=document.createElement("b");b.textContent=fmt(x)+(d.cur==="韩元"?"원":"위안");s.append(b);$("sum").append(s)})}
+const FAQ=[["얼리 체크인","当天前面没有客人的话，可以提前入住，前一天晚上我才能确定。12:00以后可以先把行李放在房间门口里面。"],["레이트 체크아웃","当天后面没有客人的话，可以晚一点退房，前一天问我就好。没有提前说就超时，每20分钟要收50,000韩元。"],["주차","大楼里有停车场，收费。24小时券30,000韩元，临时停每15分钟1,000韩元。"],["짐 보관","12:00以后可以先放进房间门口。12:00以前和退房以后，大楼地下2层有24小时寄存柜，收费的。"],["공항에서 오는 법","在仁川机场坐机场铁路的普通列车（All Stop），到弘大入口站下车，约50分钟，不用换乘。直达列车不停弘大，别坐错。\n路线照片："+SITE+"guide/#way"],["비자·입국카드 주소","预订确认以后，签证、入境卡和K-ETA要填的住址和电话，我都发给您。"],["취소와 환불","付35%订金以后，预订就确认了。入住日30天以前取消，付过的钱全部退。30天以内取消，只退总房费的5%，订金里其余的30%不退。"],["준비된 물건","有洗发水、护发素、沐浴露、毛巾（每人1条浴巾、2条小毛巾）、吹风机、餐具和锅、洗衣机带烘干。牙刷、牙膏和饮用水请自己带，1楼有便利店。"],["사람이 더 올 때","请先告诉我一共几位。每间最多6位，来坐一会儿的朋友也算人数。人多的话可以在同一栋楼多订一间。"]];
+FAQ.forEach(([t,z])=>{const e=document.createElement("div");e.className="m";e.innerHTML='<div class="h"><h3></h3><button>복사</button></div><pre lang="zh-Hans"></pre>';e.querySelector("h3").textContent=t;e.querySelector("pre").textContent=z;e.querySelector("button").onclick=()=>copy(z);$("faq").append(e)});
+/* 할 일 */
+const get=()=>{try{return JSON.parse(localStorage.getItem("deskBk"))||[]}catch(e){return[]}},put=a=>{try{localStorage.setItem("deskBk",JSON.stringify(a))}catch(e){toast("이 기기에 저장할 수 없어요")}};
+const gc=(t,day,h)=>{const z=x=>String(x).padStart(2,"0"),d=new Date(day+"T"+z(h)+":00:00+09:00"),e=new Date(+d+9e5),f=x=>x.toISOString().replace(/[-:]|\.\d{3}/g,"");return"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(t)+"&dates="+f(d)+"/"+f(e)};
+function todo(){const a=get().sort((x,y)=>x.ci.localeCompare(y.ci));$("bks").innerHTML="";if(!a.length){const p=document.createElement("p");p.style.cssText="margin-top:14px;font-size:15px";p.textContent="저장한 예약이 없어요. 위에서 날짜와 방을 고른 뒤 저장하면, 호실 번호와 비밀번호를 보낼 날이 여기에 나와요.";$("bks").append(p)}
+ a.forEach(b=>{const e=document.createElement("div");e.className="bk";const h=document.createElement("div");h.className="h";const t=document.createElement("div");const s=document.createElement("b");s.textContent=`${b.rooms.map(nk).join(", ")}  ${kd(b.ci)}~${kd(b.co)}`;const q=document.createElement("div");q.style.cssText="font-size:14px;color:var(--mu)";q.textContent=[b.nick,b.n?b.n+"명":"",b.pr?`총 ${fmt(b.pr)}${b.cur==="韩元"?"원":"위안"}, 잔금 ${fmt(b.pr*.65)}`:""].filter(Boolean).join(" · ");t.append(s,q);const x=document.createElement("button");x.textContent="지우기";x.onclick=()=>{if(x.dataset.y){put(get().filter(z=>z.id!==b.id));todo()}else{x.dataset.y=1;x.textContent="정말 지우기"}};h.append(t,x);e.append(h);
+  const T=[["dep",b.at,"예약금 35% 들어왔는지 확인"],["cal",b.at,"관리자 달력에 '확정'으로 넣기 (안 넣으면 부킹·아고다에 계속 열려 있어요)"],["rest",add(b.ci,b.when==="入住前三天"?-3:b.when==="入住当天"?0:-1),"잔금 확인"],["no",add(b.ci,-1),"호실 번호와 길 안내 보내기",10],["pw",b.ci,"12시까지 비밀번호 보내기",11],["out",b.co,"11시 퇴실 확인",10]];
+  T.forEach(([k,day,txt,hr])=>{const l=document.createElement("label"),i=document.createElement("input"),z=document.createElement("span");i.type="checkbox";i.checked=!!b.done[k];i.onchange=()=>{const a=get(),r=a.find(z=>z.id===b.id);r.done[k]=i.checked;put(a);todo()};z.textContent=`${kd(day)}  ${txt}`;if(b.done[k])z.className="done";else if(day<=today&&k!=="out"||day<today)z.className="late";l.append(i,z);if(hr&&!b.done[k]&&day>=today){const c=document.createElement("a");c.href=gc(`[직판] ${b.rooms.map(nk).join(", ")} ${txt}`,day,hr);c.target="_blank";c.rel="noopener";c.textContent="캘린더에 추가";l.append(c)}e.append(l)});$("bks").append(e)})}
+$("save").onclick=()=>{const d=data();if(!d.ok||!d.good.length){toast("날짜와 방을 먼저 골라 주세요");return}const a=get();a.push({id:Date.now(),at:today,rooms:d.good,ci:d.ci,co:d.co,n:d.n,pr:d.pr,cur:d.cur,when:d.when,nick:$("nick").value.trim(),done:{}});put(a);$("nick").value="";todo();toast("저장했어요")};
+$("msg").oninput=()=>{const o=parse($("msg").value);if(o.ci)$("ci").value=o.ci;if(o.co)$("co").value=o.co;if(o.n)$("n").value=o.n;if(o.rooms.length)sel=new Set(o.rooms);build()};
+["ci","co","n","price","cur","rest"].forEach(i=>$(i).addEventListener("input",()=>{if(i==="ci"&&$("ci").value&&(!$("co").value||$("co").value<=$("ci").value))$("co").value=add($("ci").value,1);build()}));
+try{$("pay").value=localStorage.getItem("deskPay")||""}catch(e){}$("pay").oninput=()=>{try{localStorage.setItem("deskPay",$("pay").value)}catch(e){}build()};
+window.__desk={parse,free,data};build();todo();
+fetch("../availability.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{AV=j;build()}).catch(()=>build());
+}
+</script>
+</body>
+</html>
