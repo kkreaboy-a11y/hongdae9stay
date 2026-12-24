@@ -65,7 +65,7 @@ const RM={"01":["藏青，6人长木桌","16:00"],"02":["橡木，朝大马路",
 const SR={"serene-0f":["红砖小楼0F",10],"serene-1f":["红砖小楼1F",14],"serene-2f":["红砖小楼2F",10]};
 const ALL=[...Object.keys(RM).map(k=>"u"+k),...Object.keys(SR)];
 const nm=id=>id[0]==="u"&&RM[id.slice(1)]?+id.slice(1)+"号房":SR[id][0],nk=id=>RM[id.slice(1)]?+id.slice(1)+"번 방":"세린 "+id.slice(-2).toUpperCase(),cap=id=>SR[id]?SR[id][1]:6;
-let AV=null,AE=0,PX=null,fresh=false,mine=false,sel=new Set(),pw={},alt=null;
+let AV=null,AE=0,PX=null,fresh=false,mine=false,sel=new Set(),pw={};
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),D=s=>new Date(s+"T00:00"),add=(s,k)=>{const d=D(s);d.setDate(d.getDate()+k);return iso(d)},today=iso(new Date());
 const zd=s=>{const d=D(s);return(d.getMonth()+1)+"月"+d.getDate()+"日"},kd=s=>{const d=D(s);return(d.getMonth()+1)+"/"+d.getDate()+"("+"일월화수목금토"[d.getDay()]+")"};
 const nights=()=>$("ci").value&&$("co").value?Math.round((D($("co").value)-D($("ci").value))/864e5):0;
@@ -106,7 +106,6 @@ function data(){const ci=$("ci").value,co=$("co").value,k=nights(),n=+$("n").val
 const line=(i,p)=>nm(i)+(RM[i.slice(1)]?"（"+RM[i.slice(1)][0]+"）":"（Serene House，整层，最多"+cap(i)+"位）")+(p||"")+"\n"+SITE+"#room-"+i;
 const lineP=d=>i=>{const m=Math.ceil((d.n||2)/6),n=Math.ceil((d.n||2)/m),q=i[0]==="u"?quote([i],d.ci,d.co,n):null;return line(i,q?`\n${q.k}晚${n}位一共${inC(q.t)}${zhe(q)?"，"+zhe(q):""}`:"")};
 const priced=d=>quote(d.good.length?d.good:d.f9.slice(0,1),d.ci,d.co,Math.min(d.n||2,6*Math.max(1,d.good.length)))?"上面的价格已经含清洁费和加人费，折扣是和当天的标准价比。":"";
-function near(d){if(!d.ok)return null;for(let k=1;k<=10;k++)for(const s of[-k,k]){const a=add(d.ci,s),b=add(d.co,s);if(a<today)continue;const f=ALL.filter(i=>i[0]==="u"&&free(i,a,b));if(f.length>=d.need)return{a,b,f}}return null}
 function autoPrice(){if(mine)return;const g=data(),q=g.ok&&g.good.length?quote(g.good,g.ci,g.co,g.n||2):null;$("price").value=q?String(Math.round($("cur").value==="韩元"?q.t*1000:q.t*PX.cny)):""}
 function build(){autoPrice();const d=data(),o=[],who=d.n?d.n+"位，":"",when=d.ok?`${zd(d.ci)}入住，${zd(d.co)}退房，${d.k}晚`:"";
  const pay=(()=>{try{return localStorage.getItem("deskPay")||""}catch(e){return""}})();
@@ -115,7 +114,7 @@ function build(){autoPrice();const d=data(),o=[],who=d.n?d.n+"位，":"",when=d.
  const many=d.n>6?`\n${d.n}位的话，要订${d.need}间，都在同一栋楼。`:"";
  if(!d.ok)add1("날짜·인원 물어보기","날짜가 없을 때","您好，谢谢您的咨询！可以告诉我入住和退房的日期，还有几位住吗？我看看哪几间空着，再把房费告诉您。","날짜와 인원을 물어보는 답장이에요.","",true);
  else if(d.bad.length&&!d.good.length&&d.f9.length)add1("고른 방이 찼을 때","다른 방 추천",`您好！您选的${d.bad.map(nm).join("、")}，${when}这几天已经订满了。\n同样的日期，这几间还空着：\n\n${d.f9.slice(0,4).map(lineP(d)).join("\n")}\n\n每间都是3张Queen大床，最多6位。${priced(d)}\n您看看喜欢哪一间？${many}`,"고른 방은 찼고, 같은 날짜에 빈 방을 링크와 함께 권해요.","",true);
- else if(!d.f9.length&&!d.good.length){alt=near(d);add1("9곳 모두 찼을 때","가까운 날짜 권하기",alt?`您好！${when}这几天，9间都已经订满了。\n我看了一下前后的日期，${zd(alt.a)}到${zd(alt.b)}还有空房：${alt.f.slice(0,4).map(nm).join("、")}。\n您的日期可以调整吗？`:`您好！${when}这几天，9间都已经订满了，前后几天也没有空房。\n如果日期可以改，请告诉我大概哪几天，我再帮您看。`,alt?`가장 가까운 빈 날짜는 ${kd(alt.a)}~${kd(alt.b)}예요.`:"앞뒤 10일 안에 빈 날이 없어요.","",true);
+ else if(!d.f9.length&&!d.good.length){add1("9곳 모두 찼을 때","다른 날짜는 권하지 않아요",`您好！${when}这几天，9间都已经订满了，不好意思。`,"그 날짜는 모두 찼다고만 알려요. 다른 날짜는 권하지 않아요.","",true);
   if(d.fs.length)add1("세린 하우스 권하기","독채 층",`另外，同一个房东在弘大还有一栋独立的小楼，按整层出租，这几天空着：\n\n${d.fs.map(i=>line(i)).join("\n")}\n\n从弘大入口站7号出口走约7分钟。要不要看看？`,"세린 하우스 빈 층을 권해요.","")}
  else{const list=R.map(i=>line(i)).join("\n"),qt=!mine&&d.good.length?quote(d.good,d.ci,d.co,d.n||2):null,z=qt&&zhe(qt);
   const fee=qt?`${z?`这几天正在打折：标准价${inC(qt.b)}，现在${inC(qt.v)}，${z}。\n`:`房费${inC(qt.v)}。\n`}加上${qt.ex?`${qt.e}位的加人费${inC(qt.ex)}、`:""}清洁费${inC(qt.cl)}，一共${money(d.pr)}${d.cur==="韩元"?`（约${fmt(qt.t*PX.cny)}元人民币）`:""}。`:`房费一共${money(d.pr)}。`;
