@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>入住指南 · 弘大9号出口民宿</title>
+<title>弘大9号 入住指南</title>
 <meta name="description" content="从机场到房间、门锁、热水、洗衣机、垃圾、退房，一页看完。">
 <style>
 :root{color-scheme:light;--bg:#fbf8f4;--sf:#fff;--ln:#e7dfd4;--ink:#1b1a1d;--mu:#6d6862;--rd:#d42934;--y:#ffce00}
@@ -50,7 +50,7 @@ footer{padding:34px 0 60px}
 </style>
 </head>
 <body>
-<header><div class="w"><div class="n9" aria-hidden="true">9</div><div><h1>入住指南</h1><p id="sub">弘大9号出口民宿</p></div></div></header>
+<header><div class="w"><div class="n9" aria-hidden="true">9</div><div><h1>入住指南</h1><p id="sub">弘大9号</p></div></div></header>
 <nav aria-label="目录"><div class="w"><a href="#way">怎么来</a><a href="#bag">行李</a><a href="#door">开门</a><a href="#hot">热水</a><a href="#use">家电</a><a href="#trash">垃圾</a><a href="#rule">规矩</a><a href="#out">退房</a></div></nav>
 <main class="w">
 <section id="time"><h2>什么时候做什么</h2>
@@ -96,7 +96,7 @@ footer{padding:34px 0 60px}
 <section id="help"><h2>有事找我</h2><p>直接在微信上发消息就好。</p><div class="cp"><span><small>微信号</small>hongdae9stay</span><button data-c="hongdae9stay">复制</button></div>
 <h3>紧急电话</h3><p>报警 <a href="tel:112">112</a>，火灾和急救 <a href="tel:119">119</a>，旅游咨询（有中文）<a href="tel:1330">1330</a></p></section>
 </main>
-<footer><div class="w"><a href="../">返回弘大9号出口民宿</a></div></footer>
+<footer><div class="w"><a href="../">返回弘大9号首页</a></div></footer>
 <div id="to" role="status"></div>
 <script>
 {
@@ -106,7 +106,7 @@ const old=v=>{const a=document.createElement("textarea");a.value=v;a.style.cssTe
 document.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){const v=b.dataset.c;navigator.clipboard?navigator.clipboard.writeText(v).then(()=>toast("已复制"),()=>old(v)):old(v)}});
 const fig=(s,b,t)=>`<figure><img loading="lazy" src="${s}.jpg" alt="${b}" width="400" height="530" style="aspect-ratio:3/4"><figcaption><b>${b}</b>${t||""}</figcaption></figure>`;
 function room(n){const k=HW[n];
- $("sub").textContent="弘大9号出口民宿"+(n?`，${n}号房`:"");
+ $("sub").textContent="弘大9号"+(n?`，${n}号房`:"");
  if(n){$("ci").textContent=CI[n];$("cit").textContent="可以入住。半夜到也没关系，自己开门进来就行。"}else{$("ci").textContent="15:00或16:00"}
  document.querySelectorAll("#rm button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.n===n));
  $("hw").innerHTML=!n?'<p style="margin-top:12px">点一下您的房间，看这间的用法。</p>':!k?`<p style="margin-top:12px">${n}号房没有电热水器，一直用大楼的热水。夜里热水不够的话，请在微信告诉我。</p>`:
