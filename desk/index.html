@@ -48,13 +48,13 @@ details{border-top:1px solid var(--ln)}summary{cursor:pointer;font-weight:700;pa
 <header><div class="w"><div class="n9" aria-hidden="true">9</div><div><h1>문의 답변 도우미</h1><p>손님 메시지를 붙여넣으면 빈방을 확인하고 중국어 답장을 만들어요.</p></div></div></header>
 <main class="w two">
 <div class="l">
-<div><h2>1. 손님 메시지</h2><p>사이트에서 온 메시지도, 그냥 쓴 중국어도 돼요.</p><textarea id="msg" placeholder="여기에 붙여넣기&#10;예: 2月10号到13号 4个人 还有房吗"></textarea></div>
+<div><h2>1. 손님 메시지</h2><p>중국사이트에서 온 메시지도, 그냥 쓴 중국어도 돼요.</p><textarea id="msg" placeholder="여기에 붙여넣기&#10;예: 2月10号到13号 4个人 还有房吗"></textarea></div>
 <div><h2>2. 날짜와 방</h2><div class="f"><label>입실<input type="date" id="ci"></label><label>퇴실<input type="date" id="co"></label><label class="full">인원<input type="number" id="n" min="1" max="40" inputmode="numeric"></label></div><p class="st" id="av"></p><div class="rm" id="rm" style="margin-top:10px"></div></div>
 <div><h2>3. 요금</h2><p>방과 날짜를 고르면 부킹 요금으로 자동 계산해요. 직접 고쳐도 돼요.</p><div class="f"><label>총 숙박비<input id="price" inputmode="numeric" autocomplete="off" placeholder="예: 540000"></label><label>돈 단위<select id="cur"><option value="韩元">원 (韩元)</option><option value="人民币">위안 (人民币)</option></select></label><label class="full">잔금 받는 때<select id="rest"><option value="入住前一天">입실 전날까지</option><option value="入住前三天">입실 3일 전까지</option><option value="入住当天">입실 당일</option></select></label></div><p class="sum" id="sum"></p><div class="q" id="q" hidden></div></div>
 </div>
 <div class="r"><h2>4. 보낼 답장</h2><p>노란 칸이 지금 보낼 답장이에요. 복사해서 위챗에 붙여넣으세요.</p><div id="out"></div>
 <details><summary>자주 묻는 질문 답장</summary><div id="faq"></div></details>
-<details id="payd"><summary>입금 방법 적어 두기</summary><p style="color:var(--mu);font-size:15px;margin-bottom:8px">예약금 답장에 들어가요. 이 기기에만 저장되고 사이트에는 올라가지 않아요.</p><div id="pq" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px"></div><textarea id="pay" placeholder="위 단추를 누르거나 직접 적으세요"></textarea><div style="height:14px"></div></details></div>
+<details id="payd"><summary>입금 방법 적어 두기</summary><p style="color:var(--mu);font-size:15px;margin-bottom:8px">예약금 답장에 들어가요. 이 기기에만 저장되고 중국사이트에는 올라가지 않아요.</p><div id="pq" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px"></div><textarea id="pay" placeholder="위 단추를 누르거나 직접 적으세요"></textarea><div style="height:14px"></div></details></div>
 </main>
 <section id="todo"><div class="w"><h2>5. 직접 예약 할 일</h2><p style="color:var(--mu);font-size:15px">예약금을 받으면 저장하세요. 이 기기에만 저장돼요.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:end"><label style="flex:1 1 220px;font-size:14px;color:var(--mu);font-weight:600">손님을 알아볼 별명<input id="nick" autocomplete="off" placeholder="예: 상하이 4명"></label><button id="save" style="background:var(--y);border-color:var(--y)">이 예약을 할 일에 저장</button></div><div id="bks"></div></div></section>
 <div id="tk" role="status"></div>
@@ -65,7 +65,7 @@ const RM={"01":["藏青，6人长木桌","16:00"],"02":["橡木，朝大马路",
 const SR={"serene-0f":["Serene House 0F",10],"serene-1f":["Serene House 1F",14],"serene-2f":["Serene House 2F",10]};
 const ALL=[...Object.keys(RM).map(k=>"u"+k),...Object.keys(SR)];
 const nm=id=>id[0]==="u"&&RM[id.slice(1)]?+id.slice(1)+"号房":SR[id][0],nk=id=>RM[id.slice(1)]?+id.slice(1)+"번 방":"세린 "+id.slice(-2).toUpperCase(),cap=id=>SR[id]?SR[id][1]:6;
-let AV=null,PX=null,fresh=false,mine=false,sel=new Set(),pw={},alt=null;
+let AV=null,AE=0,PX=null,fresh=false,mine=false,sel=new Set(),pw={},alt=null;
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),D=s=>new Date(s+"T00:00"),add=(s,k)=>{const d=D(s);d.setDate(d.getDate()+k);return iso(d)},today=iso(new Date());
 const zd=s=>{const d=D(s);return(d.getMonth()+1)+"月"+d.getDate()+"日"},kd=s=>{const d=D(s);return(d.getMonth()+1)+"/"+d.getDate()+"("+"일월화수목금토"[d.getDay()]+")"};
 const nights=()=>$("ci").value&&$("co").value?Math.round((D($("co").value)-D($("ci").value))/864e5):0;
@@ -141,7 +141,7 @@ function paintQ(d){const e=$("q"),q=d.ok&&d.good.length?quote(d.good,d.ci,d.co,d
  const u=new Date(PX.updated),p=document.createElement("div");p.innerHTML=(pct(q)>4?`기준가 ${fmt(q.b*1000)}원 → 부킹 현재가 ${fmt(q.v*1000)}원 <em>${pct(q)}% 할인</em>`:`부킹 현재가 ${fmt(q.v*1000)}원 (기준가와 같음)`)+`<br>${q.ex?`추가 ${q.e}명 × ${q.k}박 ${fmt(q.ex*1000)}원 + `:""}청소비 ${fmt(q.cl*1000)}원<br><b>합계 ${fmt(q.t*1000)}원</b> (약 ${fmt(q.t*PX.cny)}위안)${d.n?"":" · 인원을 넣으면 다시 계산해요"}<br><span style="color:var(--mu);font-size:14px">부킹 요금 ${u.getMonth()+1}/${u.getDate()} ${String(u.getHours()).padStart(2,"0")}:${String(u.getMinutes()).padStart(2,"0")} 확인</span>`;e.append(p);
  if(mine){const b=document.createElement("button");b.type="button";b.textContent="자동 계산으로 되돌리기";b.onclick=()=>{mine=false;build()};e.append(b)}}
 function paint(d){paintQ(d);$("rm").innerHTML="";ALL.forEach(i=>{const f=d.ok?free(i,d.ci,d.co):null,b=document.createElement("button");b.className=f===true?"ok":f===false?"no":"";b.setAttribute("aria-pressed",sel.has(i));b.textContent=nk(i);const s=document.createElement("small");s.textContent=f===true?"비어 있음":f===false?"예약됨":d.ok?"직접 확인":"최대 "+cap(i)+"명";b.append(s);b.onclick=()=>{sel.has(i)?sel.delete(i):sel.add(i);build()};$("rm").append(b)});
- const u=AV&&AV.updated?new Date(AV.updated):null;$("av").textContent=!AV?"빈방 정보를 불러오지 못했어요. 부킹·아고다에서 직접 확인하세요.":d.ok?`${kd(d.ci)}~${kd(d.co)} ${d.k}박, 9곳 중 ${d.f9.length}곳 비어 있음${d.n>6?`. ${d.n}명이면 ${d.need}곳 필요`:""}. 빈방 기준 ${u.getMonth()+1}/${u.getDate()} ${String(u.getHours()).padStart(2,"0")}:${String(u.getMinutes()).padStart(2,"0")}, 확정 전에 한 번 더 확인하세요.`:"날짜를 넣으면 빈방이 표시돼요.";
+ const u=AV&&AV.updated?new Date(AV.updated):null;$("av").textContent=!AV?(AE?"빈방 정보를 불러오지 못했어요. 부킹·아고다에서 직접 확인하세요.":"빈방 정보를 불러오는 중이에요."):d.ok?`${kd(d.ci)}~${kd(d.co)} ${d.k}박, 9곳 중 ${d.f9.length}곳 비어 있음${d.n>6?`. ${d.n}명이면 ${d.need}곳 필요`:""}. 빈방 기준 ${u.getMonth()+1}/${u.getDate()} ${String(u.getHours()).padStart(2,"0")}:${String(u.getMinutes()).padStart(2,"0")}, 확정 전에 한 번 더 확인하세요.`:"날짜를 넣으면 빈방이 표시돼요.";
  $("sum").innerHTML="";if(d.pr)[["예약금 35%",d.dep],["잔금",d.rest],d.k?["1박 평균",d.pr/d.k/(d.good.length||1)]:null].filter(Boolean).forEach(([a,x])=>{const s=document.createElement("span");s.textContent=a+" ";const b=document.createElement("b");b.textContent=fmt(x)+(d.cur==="韩元"?"원":"위안");s.append(b);$("sum").append(s)})}
 const FAQ=[["요금 계산","房价含2位。第3位起，每人每晚加20,000韩元。清洁费每次30,000韩元。价格和Booking.com上一样。"],["얼리 체크인","当天前面没有客人的话，可以提前入住，前一天晚上我才能确定。12:00以后可以先把行李放在房间门口里面。"],["레이트 체크아웃","当天后面没有客人的话，可以晚一点退房，前一天问我就好。没有提前说就超时，每20分钟要收50,000韩元。"],["주차","大楼里有停车场，收费。24小时券30,000韩元，临时停每15分钟1,000韩元。"],["짐 보관","12:00以后可以先放进房间门口。12:00以前和退房以后，大楼地下2层有24小时寄存柜，收费的。"],["공항에서 오는 법","在仁川机场坐机场铁路的普通列车（All Stop），到弘大入口站下车，约50分钟，不用换乘。直达列车不停弘大，别坐错。\n路线照片："+SITE+"guide/#way"],["비자·입국카드 주소","预订确认以后，签证、入境卡和K-ETA要填的住址和电话，我都发给您。"],["취소와 환불","付35%订金以后，预订就确认了。入住日30天以前取消，付过的钱全部退。30天以内取消，只退总房费的5%，订金里其余的30%不退。"],["준비된 물건","有洗发水、护发素、沐浴露、毛巾（每人1条浴巾、2条小毛巾）、吹风机、餐具和锅、洗衣机带烘干。牙刷、牙膏和饮用水请自己带，1楼有便利店。"],["사람이 더 올 때","请先告诉我一共几位。每间最多6位，来坐一会儿的朋友也算人数。人多的话可以在同一栋楼多订一间。"]];
 FAQ.forEach(([t,z])=>{const e=document.createElement("div");e.className="m";e.innerHTML='<div class="h"><h3></h3><button>복사</button></div><pre lang="zh-Hans"></pre>';e.querySelector("h3").textContent=t;e.querySelector("pre").textContent=z;e.querySelector("button").onclick=()=>copy(z);$("faq").append(e)});
@@ -164,7 +164,7 @@ $("pay").oninput=()=>{try{localStorage.setItem("deskPay",$("pay").value)}catch(e
 {const m=/^#cal=(.+)$/.exec(location.hash);if(m){const k=setCal(decodeURIComponent(m[1]));history.replaceState(null,"",location.pathname);setTimeout(()=>toast(k?"관리자 달력을 연결했어요":"관리자 달력 주소가 맞지 않아요"),300)}}
 window.__desk={parse,free,data,quote};build();todo();
 fetch("../prices.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{const g=j&&(Date.now()-new Date(j.updated))/864e5;if(j&&j.now&&g<14){PX=j;fresh=g<3;build()}}).catch(()=>{});
-fetch("../availability.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{AV=j;build()}).catch(()=>build());
+fetch("../availability.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{AV=j;build()}).catch(()=>{AE=1;build()});
 }
 </script>
 </body>
