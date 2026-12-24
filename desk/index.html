@@ -52,7 +52,7 @@ details{border-top:1px solid var(--ln)}summary{cursor:pointer;font-weight:700;pa
 </div>
 <div class="r"><h2>4. 보낼 답장</h2><p>노란 칸이 지금 보낼 답장이에요. 복사해서 위챗에 붙여넣으세요.</p><div id="out"></div>
 <details><summary>자주 묻는 질문 답장</summary><div id="faq"></div></details>
-<details><summary>입금 방법 적어 두기</summary><p style="color:var(--mu);font-size:15px;margin-bottom:8px">예약금 답장에 들어가요. 이 기기에만 저장되고 사이트에는 올라가지 않아요.</p><textarea id="pay" placeholder="예: 支付宝: ○○○"></textarea><div style="height:14px"></div></details></div>
+<details id="payd"><summary>입금 방법 적어 두기</summary><p style="color:var(--mu);font-size:15px;margin-bottom:8px">예약금 답장에 들어가요. 이 기기에만 저장되고 사이트에는 올라가지 않아요.</p><div id="pq" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px"></div><textarea id="pay" placeholder="위 단추를 누르거나 직접 적으세요"></textarea><div style="height:14px"></div></details></div>
 </main>
 <section id="todo"><div class="w"><h2>5. 직접 예약 할 일</h2><p style="color:var(--mu);font-size:15px">예약금을 받으면 저장하세요. 이 기기에만 저장돼요.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:end"><label style="flex:1 1 220px;font-size:14px;color:var(--mu);font-weight:600">손님을 알아볼 별명<input id="nick" autocomplete="off" placeholder="예: 상하이 4명"></label><button id="save" style="background:var(--y);border-color:var(--y)">이 예약을 할 일에 저장</button></div><div id="bks"></div></div></section>
 <div id="tk" role="status"></div>
@@ -130,7 +130,10 @@ function todo(){const a=get().sort((x,y)=>x.ci.localeCompare(y.ci));$("bks").inn
 $("save").onclick=()=>{const d=data();if(!d.ok||!d.good.length){toast("날짜와 방을 먼저 골라 주세요");return}const a=get();a.push({id:Date.now(),at:today,rooms:d.good,ci:d.ci,co:d.co,n:d.n,pr:d.pr,cur:d.cur,when:d.when,nick:$("nick").value.trim(),done:{}});put(a);$("nick").value="";todo();toast("저장했어요")};
 $("msg").oninput=()=>{const o=parse($("msg").value);if(o.ci)$("ci").value=o.ci;if(o.co)$("co").value=o.co;if(o.n)$("n").value=o.n;if(o.rooms.length)sel=new Set(o.rooms);build()};
 ["ci","co","n","price","cur","rest"].forEach(i=>$(i).addEventListener("input",()=>{if(i==="ci"&&$("ci").value&&(!$("co").value||$("co").value<=$("ci").value))$("co").value=add($("ci").value,1);build()}));
-try{$("pay").value=localStorage.getItem("deskPay")||""}catch(e){}$("pay").oninput=()=>{try{localStorage.setItem("deskPay",$("pay").value)}catch(e){}build()};
+try{$("pay").value=localStorage.getItem("deskPay")||""}catch(e){}
+if(!$("pay").value)$("payd").open=true;
+[["위챗 송금","在这个聊天里点“+”，选“转账”，直接转给我就可以。"],["알리페이","用支付宝转账，收款码我马上发给您。"],["부킹에서 결제","也可以在Booking.com上预订付款，我把这间房的链接发给您。"]].forEach(([k,z])=>{const b=document.createElement("button");b.type="button";b.textContent=k;b.onclick=()=>{$("pay").value=z;$("pay").oninput()};$("pq").append(b)});
+$("pay").oninput=()=>{try{localStorage.setItem("deskPay",$("pay").value)}catch(e){}build()};
 window.__desk={parse,free,data};build();todo();
 fetch("../availability.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{AV=j;build()}).catch(()=>build());
 }
