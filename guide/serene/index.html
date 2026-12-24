@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>红砖小楼 入住指南 · 弘大9号</title>
+<meta name="description" content="从弘大入口站7号出口走到红砖小楼，开门、行李、垃圾、退房，一页看完。">
+<style>
+:root{color-scheme:light;--bg:#fbf8f4;--sf:#fff;--ln:#e7dfd4;--ink:#1b1a1d;--mu:#6d6862;--rd:#d42934;--y:#ffce00}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3,p,ul{margin:0}.w{max-width:760px;margin:0 auto;padding:0 18px}
+a{color:inherit}
+button{font:inherit}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+header{background:var(--y);padding:calc(18px + env(safe-area-inset-top,0px)) 0 20px}
+header .w{display:flex;gap:16px;align-items:center}
+.n9{flex:0 0 60px;height:60px;border:6px solid var(--ink);border-radius:12px;font:900 44px/48px -apple-system,Arial,sans-serif;text-align:center}
+h1{font-size:30px;line-height:1.2;font-weight:800}header p{font-size:16px;line-height:1.5}
+nav{position:sticky;top:0;z-index:5;background:rgba(251,248,244,.96);border-bottom:1px solid var(--ln)}
+nav .w{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav .w::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:13px 12px;text-decoration:none;font-weight:600;font-size:16px;line-height:1.4}
+section{padding:34px 0 6px}
+h2{font-size:26px;line-height:1.3;font-weight:800;margin-bottom:12px}
+h3{font-size:18px;line-height:1.5;margin:18px 0 4px}
+ul{padding-left:20px}li{margin:6px 0}
+.tl{display:grid;grid-template-columns:auto 1fr;gap:0 18px;border-top:1px solid var(--ln)}
+.tl>*{padding:13px 0;border-bottom:1px solid var(--ln)}.tl b{font-size:19px;line-height:1.55;white-space:nowrap}
+.warn{margin-top:18px;border:2px solid var(--rd);border-radius:14px;padding:14px 18px;background:var(--sf)}.warn h3{margin:0 0 4px;color:var(--rd)}
+details{background:var(--sf);border:1px solid var(--ln);border-radius:14px;margin:10px 0}
+summary{cursor:pointer;padding:14px 18px;font-weight:700;font-size:18px;line-height:1.5;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none;width:10px;height:10px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-3px,-3px)}
+details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+.in{padding:0 18px 18px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;margin-top:12px}
+.g figure{margin:0}.g img,.im{width:100%;height:auto;display:block;border-radius:8px;background:#eee7dc}.g img{aspect-ratio:4/3;object-fit:cover}
+.g figcaption{font-size:15px;line-height:1.5;padding-top:6px}.g figcaption b{display:block;font-size:16px}
+.cp{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-top:10px}
+.cp span{overflow-wrap:anywhere}.cp small{display:block;color:var(--mu);font-size:14px;line-height:1.4}.cp button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-weight:700;font-size:16px}
+.map{width:100%;height:auto;display:block;margin-top:12px;border-radius:10px;background:#f3eee7}
+.bag{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.bag div{border:1px solid var(--ln);border-radius:12px;padding:14px 12px;background:var(--sf);font-size:15px;line-height:1.5}.bag i{display:block;height:34px;border-radius:6px;border:1px solid rgba(0,0,0,.16);margin-bottom:8px}.bag b{display:block;font-size:17px}
+.fee{color:var(--rd);font-weight:700}
+.rm{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.rm button{min-width:48px;min-height:46px;border:1.5px solid var(--ln);border-radius:10px;background:var(--sf);font-weight:700}.rm button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+footer{padding:34px 0 60px}
+#to{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:10px 20px;opacity:0;pointer-events:none;transition:opacity .2s}#to.on{opacity:1}
+@media(max-width:420px){.bag{grid-template-columns:1fr}.bag div{display:grid;grid-template-columns:52px 1fr;gap:0 12px;align-items:center}.bag i{margin:0;grid-row:1/3}}
+
+header{background:#9a4b38;color:#fff}header .n9{background:var(--y);color:var(--ink)}
+.wk{list-style:none;margin:14px 0 0;padding:0}.wk li{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:center;margin:0;padding:12px 0;border-top:1px solid var(--ln)}.wk li:first-child{border-top:0}
+.pm{position:relative;margin-top:14px;border-radius:12px;overflow:hidden}.pm img{width:100%;height:auto;display:block}
+.pm span{position:absolute;transform:translate(-50%,-100%);background:#fff;color:var(--ink);font-weight:800;font-size:15px;line-height:1.3;border-radius:8px;padding:6px 10px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.35)}.pm span::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:#fff}
+.pm em{position:absolute;border:4px solid var(--y);border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
+.dn{display:flex;gap:10px;margin:14px 0 0;padding:0;list-style:none;flex-wrap:wrap}.dn li{margin:0;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:9px 14px}.dn li+li::before{content:""}
+</style>
+</head>
+<body>
+<header><div class="w"><div class="n9" aria-hidden="true">9</div><div><h1>红砖小楼 入住指南</h1><p>弘大9号，Serene House 0F、1F、2F</p></div></div></header>
+<nav aria-label="目录"><div class="w"><a href="#way">怎么来</a><a href="#door">开门</a><a href="#bag">行李</a><a href="#use">家电</a><a href="#trash">垃圾</a><a href="#rule">规矩</a><a href="#out">退房</a></div></nav>
+<main class="w">
+<section id="time"><h2>什么时候做什么</h2>
+<div class="tl"><b>前一天</b><span>要在12:00以前放行李的话，请在微信上跟我说，我把院子的密码先发给您。</span><b>当天中午</b><span>我在微信上发密码。12:00以后可以先把行李放进房间，16:00以后再回来。</span><b>16:00</b><span>可以入住。半夜到也没关系，自己开门进来就行。</span><b>退房日11:00</b><span>退房。</span></div>
+<div class="warn"><h3>这三件事请先记住</h3><ul><li>屋里、院子和露台都不能抽烟，电子烟也不行。<span class="fee">屋里抽烟罚款200,000韩元以上。</span></li><li>不能超过预订的人数，来坐一会儿的朋友也算。要加人请先在微信上说。</li><li>不能提前入住，也不能延迟退房。超时<span class="fee">每20分钟50,000韩元。</span></li></ul></div>
+<h3>入境卡、K-ETA上的住址怎么填</h3>
+<div class="cp"><span><small>地址</small>19, Wausan-ro 29na-gil, Mapo-gu, Seoul, Republic of Korea</span><button data-c="19, Wausan-ro 29na-gil, Mapo-gu, Seoul, Republic of Korea">复制</button></div><div class="cp"><span><small>邮编</small>04053</span><button data-c="04053">复制</button></div><div class="cp"><span><small>电话</small>+82 10-3296-1304</span><button data-c="+82 10-3296-1304">复制</button></div>
+</section>
+<section id="way"><h2>怎么来</h2>
+<details open><summary>坐机场铁路，从7号出口走过来</summary><div class="in"><ul><li>坐每站都停的<b>普通列车（All Stop）</b>。直达列车（Express）不停弘大入口站。</li><li>仁川机场1号航站楼约52分钟，2号约58分钟，不用换乘。</li><li>出了7号出口，走5到7分钟。</li></ul><ol class="wk"><li><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="9" fill="#ffce00" stroke="#1b1a1d" stroke-width="5"/><text x="32" y="45" text-anchor="middle" font-size="36" font-weight="900" font-family="Arial,sans-serif" fill="#1b1a1d">7</text></svg><span>下车以后，跟着 <b>7</b> 走，从7号出口出来。</span></li><li><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><path d="M4 50 L20 22 H48 L60 50Z" fill="#c8452f"/><path d="M16 50 L26 22M44 50 L40 22" stroke="#fff" stroke-width="2" opacity=".7"/><circle cx="33" cy="14" r="5" fill="#2f6f4e"/><rect x="31.5" y="17" width="3" height="9" fill="#6b4a2f"/></svg><span>往红色地面的广场那边走。</span></li><li><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><rect x="4" y="14" width="56" height="38" fill="#5a5f66"/><g fill="#fff"><rect x="9" y="19" width="6" height="28"/><rect x="20" y="19" width="6" height="28"/><rect x="31" y="19" width="6" height="28"/><rect x="42" y="19" width="6" height="28"/><rect x="53" y="19" width="4" height="28"/></g></svg><span>过斑马线。前面能看到一栋白色的楼。</span></li><li><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><rect x="6" y="14" width="52" height="42" fill="#fff" stroke="#1b1a1d" stroke-width="3"/><text x="32" y="33" text-anchor="middle" font-size="14" font-weight="700" font-family="Georgia,serif" fill="#1b1a1d">LOEIL</text><rect x="26" y="40" width="12" height="16" fill="#cfd8de"/></svg><span>白楼上写着 <b>LOEIL</b>，从它旁边一直往前走。</span></li><li><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><rect x="6" y="22" width="52" height="34" fill="#e9e4da" stroke="#1b1a1d" stroke-width="3"/><rect x="6" y="10" width="52" height="16" fill="#ffc400" stroke="#1b1a1d" stroke-width="3"/><text x="32" y="22.5" text-anchor="middle" font-size="11" font-weight="800" font-family="Arial,sans-serif" fill="#1b1a1d">emart24</text><path d="M46 42 H22 M30 33 L20 42 L30 51" fill="none" stroke="#d42934" stroke-width="5"/></svg><span>走到便利店 <b>emart24</b>，路牌写着 와우산로29길，往左转。</span></li><li><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><rect x="2" y="18" width="22" height="38" fill="#3a62b0"/><rect x="40" y="18" width="22" height="38" fill="#3b2f2a"/><rect x="4" y="22" width="18" height="9" fill="#fff"/><rect x="42" y="22" width="18" height="9" fill="#ffce00"/><path d="M32 56 V20 M25 28 L32 18 L39 28" fill="none" stroke="#d42934" stroke-width="5"/></svg><span>一直走。左边是年糕店 <b>홍대조폭떡볶이</b>，右边是咖喱店 <b>TOMOTO CURRY</b>。</span></li><li><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><rect x="2" y="12" width="28" height="44" fill="#22201d"/><rect x="4" y="18" width="24" height="10" fill="#ffc400"/><path d="M36 56 V40 Q36 32 44 32 H58 M50 24 L59 32 L50 40" fill="none" stroke="#d42934" stroke-width="5"/></svg><span>看到 <b>YELLOW GORILLA</b>，在它的转角拐进小巷。</span></li><li><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><path d="M6 28 L30 12 L46 22 V56 H6Z" fill="#9a4b38"/><rect x="42" y="10" width="14" height="46" rx="7" fill="#86402f"/><rect x="14" y="30" width="10" height="9" fill="#fff"/><rect x="28" y="30" width="10" height="9" fill="#fff"/><rect x="20" y="44" width="12" height="12" fill="#2b3a55"/></svg><span>巷子里的红砖小楼，就是这里。</span></li></ol></div></details>
+<details><summary>坐机场大巴6002路</summary><div class="in"><ul><li>先在机场的售票处或自助机买票，票上有站台号。2号航站楼在交通中心地下1层30号站台。</li><li>在弘大入口站下车，车站在Olive Young前面。</li><li>过9号出口（KFC）前面的斑马线。</li><li>往 Golden Crema 咖啡店那边走，靠左。</li><li>往 7-Eleven 和 CHURRO 101 那边继续走。</li><li>到五岔路口，左转进单行道，就到了。</li></ul></div></details>
+<details><summary>坐出租车</summary><div class="in"><p>给司机看这个韩文地址。仁川机场约60分钟，金浦机场20到30分钟。</p><div class="cp"><span>서울특별시 마포구 와우산로29나길 19</span><button data-c="서울특별시 마포구 와우산로29나길 19">复制</button></div><p style="margin-top:12px"><a href="https://naver.me/xjYEm9Pi">在Naver地图打开</a>　<a href="https://j.map.baidu.com/8a/soNM">在百度地图打开</a></p><p style="margin-top:8px">百度地图上的点标在了对面的房子，我们的楼在马路这一边，看下面的照片认门。</p></div></details>
+<h3>到了门口，认这两个门</h3>
+<div class="pm"><img src="f.jpg" alt="红砖小楼正面，左边是0F的蓝色铁门，右边是1F和2F的院子小门" width="1200" height="840"><span style="left:15%;top:68%">0F 蓝色铁门</span><span style="left:79%;top:62%">1F、2F 院子小门</span></div>
+</section>
+<section id="door"><h2>开门</h2>
+<details open><summary>住0F</summary><div class="in"><ol><li>楼的左边有一扇蓝色铁门，用密码打开。</li><li>上几级台阶，往里走，再下几级。</li><li>走到玻璃门，那就是您的房门。</li></ol><div class="g"><figure><img loading=lazy src="g0.jpg" alt="蓝色铁门" width="520" height="638"><figcaption><b>蓝色铁门</b>用转轮锁，门后面有几级台阶</figcaption></figure><figure><img loading=lazy src="dl.jpg" alt="转轮锁" width="440" height="587"><figcaption><b>转轮锁</b>把密码对准中间的线，再转下面的把手</figcaption></figure></div></div></details>
+<details open><summary>住1F或2F</summary><div class="in"><ol><li>右边有一大一小两个门。大门是关着的，走左边的<b>小门</b>，进院子。</li><li>上石阶，到黑色的木门，这是楼的大门。</li><li>里面还有两扇门，标着 Room 1 和 Room 2。走哪一扇，我在微信上告诉您。鞋柜也是分开的。</li></ol><div class="g"><figure><img loading=lazy src="g1.jpg" alt="院子小门" width="520" height="638"><figcaption><b>院子小门</b>在两根红砖柱子中间，用转轮锁</figcaption></figure><figure><img loading=lazy src="dr.jpg" alt="楼的大门" width="520" height="638"><figcaption><b>楼的大门</b>上了石阶就能看到，用数字键盘</figcaption></figure><figure><img loading=lazy src="rm.jpg" alt="里面的两扇门" width="400" height="493"><figcaption><b>里面的两扇门</b>Room 1、Room 2，鞋柜也分1和2</figcaption></figure><figure><img loading=lazy src="dl.jpg" alt="转轮锁" width="440" height="587"><figcaption><b>转轮锁</b>把密码对准中间的线，再转下面的把手</figcaption></figure></div></div></details>
+<h3>数字键盘的门锁</h3><ul><li>碰一下键盘，或者把盖子往上推，数字会亮。</li><li>输入我发的密码，最后的 <b>*</b> 也要按。</li><li>关上门会自动锁。</li><li>门锁一直滴滴响是快没电了，请在微信告诉我。附近便利店也有电池，自己换的话，费用我退给您。</li></ul>
+</section>
+<section id="bag"><h2>行李</h2>
+<h3>入住当天12:00以前到</h3><p>放在院子里。院子的密码请提前一天在微信上问我，当天问的话，回复可能会慢。</p>
+<div class="pm" style="max-width:420px"><img loading="lazy" src="lug.jpg" alt="院子里放行李的位置，红圈里，灯柱旁边" width="620" height="610"></div><p style="font-size:15px;margin-top:6px">红圈里就是放行李的地方，在灯柱旁边。</p>
+<ul style="margin-top:12px"><li>院子24小时有监控，外人进不来。</li><li>下雨的话，放在大伞下面，再用仓库旁边的绿色防水布盖好。</li></ul>
+<details><summary>大伞怎么打开</summary><div class="in"><div class="g"><figure><img loading=lazy src="pa1.jpg" alt="1 往下拉挂钩" width="400" height="534"><figcaption><b>1 往下拉挂钩</b>伞就开了</figcaption></figure><figure><img loading=lazy src="pa2.jpg" alt="2 挂钩在这里" width="400" height="534"><figcaption><b>2 挂钩在这里</b>在伞的最下面</figcaption></figure><figure><img loading=lazy src="pa3.jpg" alt="3 看到伞杆上的孔" width="400" height="534"><figcaption><b>3 看到伞杆上的孔</b></figcaption></figure><figure><img loading=lazy src="pa4.jpg" alt="4 把插销插进去" width="400" height="534"><figcaption><b>4 把插销插进去</b>伞就固定了</figcaption></figure></div></div></details>
+<h3>12:00以后到</h3><p>用密码开门，先把行李放进房间，16:00以后再回来。</p>
+<h3>退房以后</h3><p>房间里不能再放行李，请放在院子里，和上面一样。</p>
+</section>
+<section id="use"><h2>家电</h2>
+<details><summary>洗衣机（带烘干）</summary><div class="in"><ul><li>按 POWER，再按 RUN。门要关到“咔哒”一声。</li><li>只想烘干，按3次烘干键。</li><li>门打不开，再推一次，重新关好，然后慢慢拉。不要硬拉。</li><li>用完请把水龙头关上。</li></ul><img class="im" style="margin-top:12px" loading="lazy" src="ws.jpg" alt="洗衣机按键图解" width="700" height="818"></div></details>
+<details><summary>地暖和热水</summary><div class="in"><p>我在远程管理，您不用动。屋里冷，或者没有热水，请在微信告诉我。</p></div></details>
+<details><summary>灯不亮</summary><div class="in"><p>房门口有一个总开关，能把所有的灯关掉。灯不亮的话，先看看它。</p></div></details>
+<details><summary>Wi-Fi</summary><div class="in"><p>名字和密码，我在微信上和门锁密码一起发给您。</p></div></details>
+</section>
+<section id="trash"><h2>垃圾</h2><p>袋子都放在房间里，请分开装。不够的话告诉我。</p>
+<div class="bag"><div><i style="background:#fff"></i><b>白色袋</b>普通垃圾</div><div><i style="background:#1e6fd9"></i><b>蓝色袋</b>可回收</div><div><i style="background:#f5c400"></i><b>黄色袋</b>剩菜</div></div>
+<div class="g"><figure><img loading=lazy src="tr.jpg" alt="普通垃圾和可回收" width="560" height="313"><figcaption><b>普通垃圾和可回收</b>放在楼前面的分类回收箱</figcaption></figure><figure><img loading=lazy src="tb.jpg" alt="剩菜" width="475" height="515"><figcaption><b>剩菜</b>装进黄色袋，系好，放进门外的绿色桶</figcaption></figure></div>
+<p style="margin-top:12px">骨头、果核、果皮算普通垃圾。汤和剩菜不要倒进马桶，马桶只能冲卫生纸。</p></section>
+<section id="rule"><h2>规矩</h2><ul><li>院子是三层的客人一起用的。23:00以后请放轻脚步、小声说话。</li><li>进门脱鞋，穿拖鞋。拖鞋不要穿出去。</li><li>味道重的菜请不要做，比如烤肉、辣汤。</li><li>不能带宠物，不能染头发，不要在墙上贴气球和装饰。</li><li>每层可以停1辆车，不要挡住蓝色铁门和院子的门。多出来的车请停附近的公共停车场。</li><li>东西坏了请马上告诉我。</li></ul></section>
+<section id="out"><h2>退房</h2><p>11:00以前，出门前做这几件事。</p><ul><li>洗好用过的碗筷和杯子。</li><li>垃圾分好类，放到上面写的地方。没有收拾，或者弄得很脏，<span class="fee">最多收100,000韩元清洁费</span>。</li><li>关掉灯、空调和电视。</li><li>大件的东西（比如旧箱子）不要留下，会收处理费。</li><li>关好门，扫一下门前的退房二维码，再在微信上跟我说一声。</li></ul><p>如果会在小红书上写这次旅行，可以带上 #弘大9号，好的、不方便的都照实写就好。</p></section>
+<section id="help"><h2>有事找我</h2><p>直接在微信上发消息就好。</p><div class="cp"><span><small>微信号</small>hongdae9stay</span><button data-c="hongdae9stay">复制</button></div>
+<h3>紧急电话</h3><p>报警 <a href="tel:112">112</a>，火灾和急救 <a href="tel:119">119</a>，旅游咨询（有中文）<a href="tel:1330">1330</a></p></section>
+</main>
+<footer><div class="w"><a href="../../#house">返回弘大9号首页</a></div></footer>
+<div id="to" role="status"></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const toast=t=>{const e=$("to");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1500)};
+const old=v=>{const a=document.createElement("textarea");a.value=v;a.style.cssText="position:fixed;opacity:0";document.body.append(a);a.select();a.setSelectionRange(0,999);let ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();toast(ok?"已复制":"请长按文字复制")};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){const v=b.dataset.c;navigator.clipboard?navigator.clipboard.writeText(v).then(()=>toast("已复制"),()=>old(v)):old(v)}});
+}
+</script>
+</body>
+</html>
